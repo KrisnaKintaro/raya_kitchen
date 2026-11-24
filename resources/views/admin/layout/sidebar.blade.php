@@ -11,72 +11,108 @@
         ->count();
 @endphp
 
-<aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-[280px] bg-admin-sideBg text-white border-r border-white/20 transform -translate-x-full lg:translate-x-0 lg:static lg:flex lg:flex-col transition-transform duration-300 ease-in-out shadow-[4px_0_24px_rgba(147,104,183,0.15)] overflow-hidden">
+<aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-[280px] -translate-x-full lg:translate-x-0 lg:static lg:flex lg:flex-col bg-admin-sideBg text-white border-r border-white/20 shadow-[4px_0_20px_rgba(147,104,183,0.14)] overflow-hidden shrink-0">
 
     <!-- Branding Header -->
-    <div class="flex items-center justify-between h-[88px] px-8 border-b border-white/20 shrink-0 bg-black/5 relative z-10">
-        <a href="/admin/dashboard_finansial" class="flex items-center gap-4 interactive-element focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-2xl group">
-            <div class="flex items-center justify-center w-12 h-12 bg-white/20 backdrop-blur-md rounded-2xl shadow-[inset_0_-2px_4px_rgba(0,0,0,0.1),inset_0_2px_4px_rgba(255,255,255,0.3)] border border-white/30 group-hover:bg-white/30 transition-colors">
-                <i class="ph ph-oven text-3xl text-white"></i>
+    <div class="flex items-center justify-between h-[96px] lg:h-[104px] px-6 border-b border-white/20 shrink-0 bg-black/5">
+        <a href="/admin/dashboard_finansial" class="flex items-center gap-3.5 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-xl">
+            <div class="flex items-center justify-center w-11 h-11 bg-white/20 rounded-xl border border-white/30 shrink-0">
+                <i class="ph ph-oven text-2xl text-white"></i>
             </div>
-            <span class="font-black text-xl tracking-tight text-white drop-shadow-sm">Panel Admin</span>
+            <span class="font-black text-lg tracking-tight text-white truncate">Panel Admin</span>
         </a>
-        <button id="btn-close-sidebar" type="button" aria-label="Tutup Sidebar" class="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-white/80 hover:bg-white/20 hover:text-white interactive-element focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+        <button id="btn-close-sidebar" type="button" aria-label="Tutup Sidebar" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-xl text-white/85 hover:bg-white/20 hover:text-white focus-visible:outline-none shrink-0">
             <i class="ph ph-x text-2xl"></i>
         </button>
     </div>
 
     <!-- Navigation Area -->
-    <nav class="flex-1 overflow-y-auto hide-scrollbar py-6 px-4 space-y-4">
+    <nav class="flex-1 overflow-y-auto hide-scrollbar py-5 px-3.5 space-y-3.5">
 
         <!-- CORE MENU: DASHBOARD FINANSIAL -->
         <div>
-            <a href="/admin/dashboard_finansial" class="flex items-center gap-4 px-4 min-h-[54px] rounded-2xl font-black text-sm transition-all interactive-element focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white {{ request()->is('admin/dashboard_finansial*') || request()->is('admin/ringkasan_finansial*') || request()->is('admin/riwayat_penjualan*') ? 'bg-admin-sideActive text-white shadow-[inset_0_-3px_4px_rgba(0,0,0,0.15),inset_0_3px_4px_rgba(255,255,255,0.3),0_8px_20px_rgba(0,0,0,0.15)] border border-white/30' : 'bg-black/10 text-white/85 hover:bg-white/15 hover:text-white border border-white/10' }}">
+            <a href="/admin/dashboard_finansial" class="flex items-center gap-3.5 px-3.5 min-h-[52px] rounded-2xl font-black text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white {{ request()->is('admin/dashboard_finansial*') || request()->is('admin/ringkasan_finansial*') || request()->is('admin/riwayat_penjualan*') ? 'bg-admin-sideActive text-white shadow-inner border border-white/30' : 'bg-black/10 text-white/85 hover:bg-white/15 hover:text-white border border-white/10' }}">
                 <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
                     <i class="ph ph-chart-line-up text-xl text-white"></i>
                 </div>
-                <span>Dashboard Finansial</span>
+                <span class="truncate">Dashboard Finansial</span>
             </a>
+        </div>
+
+        <!-- MODULE BARU: LAPORAN -->
+        <div class="menu-group">
+            <button type="button" class="btn-toggle-menu w-full min-h-[44px] flex items-center justify-between px-3.5 py-2.5 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white text-white/90 hover:bg-white/10" aria-expanded="false">
+                <span class="text-xs font-black text-admin-accent uppercase tracking-[0.15em] truncate">Laporan</span>
+                <i class="ph ph-caret-down text-sm icon-caret shrink-0"></i>
+            </button>
+            <div class="submenu-container overflow-hidden max-h-0">
+                <ul class="mt-1 space-y-1 p-1.5 bg-black/10 rounded-[1.25rem] border border-black/5">
+                    <li>
+                        <a href="/admin/laporan/penjualan" class="flex items-center gap-3.5 px-3 min-h-[46px] rounded-xl font-bold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white {{ request()->is('admin/laporan/penjualan*') ? 'bg-admin-sideActive text-white border border-white/20' : 'text-white/75 hover:bg-white/10 hover:text-white' }}">
+                            <i class="ph ph-chart-bar text-xl shrink-0"></i>
+                            <span class="truncate">Laporan Penjualan</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/laporan/pendapatan" class="flex items-center gap-3.5 px-3 min-h-[46px] rounded-xl font-bold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white {{ request()->is('admin/laporan/pendapatan*') ? 'bg-admin-sideActive text-white border border-white/20' : 'text-white/75 hover:bg-white/10 hover:text-white' }}">
+                            <i class="ph ph-wallet text-xl shrink-0"></i>
+                            <span class="truncate">Laporan Pendapatan</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/laporan/piutang" class="flex items-center gap-3.5 px-3 min-h-[46px] rounded-xl font-bold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white {{ request()->is('admin/laporan/piutang*') ? 'bg-admin-sideActive text-white border border-white/20' : 'text-white/75 hover:bg-white/10 hover:text-white' }}">
+                            <i class="ph ph-hand-coins text-xl shrink-0"></i>
+                            <span class="truncate">Laporan Piutang</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/laporan/pembatalan-refund" class="flex items-center gap-3.5 px-3 min-h-[46px] rounded-xl font-bold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white {{ request()->is('admin/laporan/pembatalan-refund*') ? 'bg-admin-sideActive text-white border border-white/20' : 'text-white/75 hover:bg-white/10 hover:text-white' }}">
+                            <i class="ph ph-file-x text-xl shrink-0"></i>
+                            <span class="truncate">Batal & Refund</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
         </div>
 
         <!-- MODULE: OPERASIONAL -->
         <div class="menu-group">
-            <button type="button" class="btn-toggle-menu w-full min-h-[48px] flex items-center justify-between px-4 py-3 rounded-2xl transition-all interactive-element focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white text-white/90 hover:bg-white/10" aria-expanded="true">
-                <span class="flex items-center gap-2">
-                    <span class="text-xs font-black text-admin-accent uppercase tracking-[0.15em] drop-shadow-sm">Operasional</span>
-                    <span id="sidebar-operasional-dot" class="{{ $initialPendingRefundCount > 0 ? 'inline-flex' : 'hidden' }} w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.9)]"></span>
+            <button type="button" class="btn-toggle-menu w-full min-h-[44px] flex items-center justify-between px-3.5 py-2.5 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white text-white/90 hover:bg-white/10" aria-expanded="true">
+                <span class="flex items-center gap-2 min-w-0">
+                    <span class="text-xs font-black text-admin-accent uppercase tracking-[0.15em] truncate">Operasional</span>
+                    <span id="sidebar-operasional-dot" class="{{ $initialPendingRefundCount > 0 ? 'inline-flex' : 'hidden' }} w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
                 </span>
-                <i class="ph ph-caret-down text-sm transition-transform duration-300 icon-caret rotate-180"></i>
+                <i class="ph ph-caret-down text-sm icon-caret rotate-180 shrink-0"></i>
             </button>
-            <div class="submenu-container overflow-hidden transition-all duration-300 max-h-[500px]">
-                <ul class="mt-1 space-y-1 p-1.5 bg-black/10 rounded-[1.25rem] border border-black/5 shadow-inner">
+            <div class="submenu-container overflow-hidden max-h-[500px]">
+                <ul class="mt-1 space-y-1 p-1.5 bg-black/10 rounded-[1.25rem] border border-black/5">
                     <li>
-                        <a href="/admin/pantauan_dapur" class="flex items-center gap-4 px-3 min-h-[48px] rounded-xl font-bold text-sm transition-all interactive-element focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white {{ request()->is('admin/pantauan_dapur') ? 'bg-admin-sideActive text-white shadow-[inset_0_-3px_4px_rgba(0,0,0,0.15),inset_0_3px_4px_rgba(255,255,255,0.3)] border border-white/20' : 'text-white/70 hover:bg-white/10 hover:text-white' }}">
-                            <i class="ph ph-cooking-pot text-xl {{ request()->is('admin/pantauan_dapur') ? 'text-white' : '' }}"></i>
-                            <span>Pantauan Dapur</span>
+                        <a href="/admin/pantauan_dapur" class="flex items-center gap-3.5 px-3 min-h-[46px] rounded-xl font-bold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white {{ request()->is('admin/pantauan_dapur') ? 'bg-admin-sideActive text-white border border-white/20' : 'text-white/75 hover:bg-white/10 hover:text-white' }}">
+                            <i class="ph ph-cooking-pot text-xl shrink-0"></i>
+                            <span class="truncate">Pantauan Dapur</span>
                         </a>
                     </li>
                     <li>
-                        <a href="/admin/daftar_transaksi" class="flex items-center gap-4 px-3 min-h-[48px] rounded-xl font-bold text-sm transition-all interactive-element focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white {{ request()->is('admin/daftar_transaksi') ? 'bg-admin-sideActive text-white shadow-[inset_0_-3px_4px_rgba(0,0,0,0.15),inset_0_3px_4px_rgba(255,255,255,0.3)] border border-white/20' : 'text-white/70 hover:bg-white/10 hover:text-white' }}">
-                            <i class="ph ph-clipboard-text text-xl {{ request()->is('admin/daftar_transaksi') ? 'text-white' : '' }}"></i>
-                            <span>Daftar Transaksi</span>
+                        <a href="/admin/daftar_transaksi" class="flex items-center gap-3.5 px-3 min-h-[46px] rounded-xl font-bold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white {{ request()->is('admin/daftar_transaksi') ? 'bg-admin-sideActive text-white border border-white/20' : 'text-white/75 hover:bg-white/10 hover:text-white' }}">
+                            <i class="ph ph-clipboard-text text-xl shrink-0"></i>
+                            <span class="truncate">Daftar Transaksi</span>
                         </a>
                     </li>
                     <li>
-                        <a href="/admin/kelola_pengiriman" class="flex items-center gap-4 px-3 min-h-[48px] rounded-xl font-bold text-sm transition-all interactive-element focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white {{ request()->is('admin/kelola_pengiriman') ? 'bg-admin-sideActive text-white shadow-[inset_0_-3px_4px_rgba(0,0,0,0.15),inset_0_3px_4px_rgba(255,255,255,0.3)] border border-white/20' : 'text-white/70 hover:bg-white/10 hover:text-white' }}">
-                            <i class="ph ph-package text-xl {{ request()->is('admin/kelola_pengiriman') ? 'text-white' : '' }}"></i>
-                            <span>Kelola Pengiriman</span>
+                        <a href="/admin/kelola_pengiriman" class="flex items-center gap-3.5 px-3 min-h-[46px] rounded-xl font-bold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white {{ request()->is('admin/kelola_pengiriman') ? 'bg-admin-sideActive text-white border border-white/20' : 'text-white/75 hover:bg-white/10 hover:text-white' }}">
+                            <i class="ph ph-package text-xl shrink-0"></i>
+                            <span class="truncate">Kelola Pengiriman</span>
                         </a>
                     </li>
                     <li>
-                        <a href="/admin/refund_pembatalan" class="flex items-center justify-between gap-2 px-3 min-h-[48px] rounded-xl font-bold text-sm transition-all interactive-element focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white {{ request()->is('admin/refund_pembatalan*') || request()->is('admin/pembatalan_refund*') ? 'bg-admin-sideActive text-white shadow-[inset_0_-3px_4px_rgba(0,0,0,0.15),inset_0_3px_4px_rgba(255,255,255,0.3)] border border-white/20' : 'text-white/70 hover:bg-white/10 hover:text-white' }}">
-                            <span class="flex items-center gap-4 min-w-0">
-                                <i class="ph ph-arrow-u-up-left text-xl shrink-0 {{ request()->is('admin/refund_pembatalan*') ? 'text-white' : '' }}"></i>
+                        <a href="/admin/refund_pembatalan" class="flex items-center justify-between gap-2 px-3 min-h-[46px] rounded-xl font-bold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white {{ request()->is('admin/refund_pembatalan*') || request()->is('admin/pembatalan_refund*') ? 'bg-admin-sideActive text-white border border-white/20' : 'text-white/75 hover:bg-white/10 hover:text-white' }}">
+                            <span class="flex items-center gap-3.5 min-w-0">
+                                <i class="ph ph-arrow-u-up-left text-xl shrink-0"></i>
                                 <span class="truncate">Batal & Refund</span>
                             </span>
                             <span id="sidebar-refund-badge"
                                   title="{{ $initialPendingRefundCount }} pesanan menunggu pengembalian dana"
-                                  class="{{ $initialPendingRefundCount > 0 ? 'inline-flex' : 'hidden' }} items-center justify-center min-w-[24px] h-6 px-2 rounded-full text-[11px] font-black bg-amber-400 text-slate-900 shadow-[inset_0_-2px_3px_rgba(0,0,0,0.2),inset_0_2px_3px_rgba(255,255,255,0.6),0_2px_6px_rgba(0,0,0,0.2)] border border-white/50 shrink-0">
+                                  class="{{ $initialPendingRefundCount > 0 ? 'inline-flex' : 'hidden' }} items-center justify-center min-w-[22px] h-5 px-1.5 rounded-full text-[11px] font-black bg-amber-400 text-slate-900 shrink-0">
                                 {{ $initialPendingRefundCount }}
                             </span>
                         </a>
@@ -87,22 +123,22 @@
 
         <!-- MODULE: PRODUK & RESEP -->
         <div class="menu-group">
-            <button type="button" class="btn-toggle-menu w-full min-h-[48px] flex items-center justify-between px-4 py-3 rounded-2xl transition-all interactive-element focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white text-white/90 hover:bg-white/10" aria-expanded="false">
-                <span class="text-xs font-black text-admin-accent uppercase tracking-[0.15em] drop-shadow-sm">Produk & Resep</span>
-                <i class="ph ph-caret-down text-sm transition-transform duration-300 icon-caret"></i>
+            <button type="button" class="btn-toggle-menu w-full min-h-[44px] flex items-center justify-between px-3.5 py-2.5 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white text-white/90 hover:bg-white/10" aria-expanded="false">
+                <span class="text-xs font-black text-admin-accent uppercase tracking-[0.15em] truncate">Produk & Resep</span>
+                <i class="ph ph-caret-down text-sm icon-caret shrink-0"></i>
             </button>
-            <div class="submenu-container overflow-hidden transition-all duration-300 max-h-0">
-                <ul class="mt-1 space-y-1 p-1.5 bg-black/10 rounded-[1.25rem] border border-black/5 shadow-inner">
+            <div class="submenu-container overflow-hidden max-h-0">
+                <ul class="mt-1 space-y-1 p-1.5 bg-black/10 rounded-[1.25rem] border border-black/5">
                     <li>
-                        <a href="/admin/katalog_varian" class="flex items-center gap-4 px-3 min-h-[48px] rounded-xl font-bold text-sm transition-all interactive-element focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white {{ request()->is('admin/katalog_varian*') ? 'bg-admin-sideActive text-white shadow-[inset_0_-3px_4px_rgba(0,0,0,0.15),inset_0_3px_4px_rgba(255,255,255,0.3)] border border-white/20' : 'text-white/70 hover:bg-white/10 hover:text-white' }}">
-                            <i class="ph ph-package text-xl {{ request()->is('admin/katalog_varian*') ? 'text-white' : '' }}"></i>
-                            <span>Produk & Varian</span>
+                        <a href="/admin/katalog_varian" class="flex items-center gap-3.5 px-3 min-h-[46px] rounded-xl font-bold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white {{ request()->is('admin/katalog_varian*') ? 'bg-admin-sideActive text-white border border-white/20' : 'text-white/75 hover:bg-white/10 hover:text-white' }}">
+                            <i class="ph ph-package text-xl shrink-0"></i>
+                            <span class="truncate">Produk & Varian</span>
                         </a>
                     </li>
                     <li>
-                        <a href="/admin/resep_digital" class="flex items-center gap-4 px-3 min-h-[48px] rounded-xl font-bold text-sm transition-all interactive-element focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white {{ request()->is('admin/resep_digital*') ? 'bg-admin-sideActive text-white shadow-[inset_0_-3px_4px_rgba(0,0,0,0.15),inset_0_3px_4px_rgba(255,255,255,0.3)] border border-white/20' : 'text-white/70 hover:bg-white/10 hover:text-white' }}">
-                            <i class="ph ph-book-bookmark text-xl {{ request()->is('admin/resep_digital*') ? 'text-white' : '' }}"></i>
-                            <span>Resep Digital</span>
+                        <a href="/admin/resep_digital" class="flex items-center gap-3.5 px-3 min-h-[46px] rounded-xl font-bold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white {{ request()->is('admin/resep_digital*') ? 'bg-admin-sideActive text-white border border-white/20' : 'text-white/75 hover:bg-white/10 hover:text-white' }}">
+                            <i class="ph ph-book-bookmark text-xl shrink-0"></i>
+                            <span class="truncate">Resep Digital</span>
                         </a>
                     </li>
                 </ul>
@@ -111,22 +147,22 @@
 
         <!-- MODULE: SISTEM & TOKO -->
         <div class="menu-group">
-            <button type="button" class="btn-toggle-menu w-full min-h-[48px] flex items-center justify-between px-4 py-3 rounded-2xl transition-all interactive-element focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white text-white/90 hover:bg-white/10" aria-expanded="false">
-                <span class="text-xs font-black text-admin-accent uppercase tracking-[0.15em] drop-shadow-sm">Sistem & Toko</span>
-                <i class="ph ph-caret-down text-sm transition-transform duration-300 icon-caret"></i>
+            <button type="button" class="btn-toggle-menu w-full min-h-[44px] flex items-center justify-between px-3.5 py-2.5 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white text-white/90 hover:bg-white/10" aria-expanded="false">
+                <span class="text-xs font-black text-admin-accent uppercase tracking-[0.15em] truncate">Sistem & Toko</span>
+                <i class="ph ph-caret-down text-sm icon-caret shrink-0"></i>
             </button>
-            <div class="submenu-container overflow-hidden transition-all duration-300 max-h-0">
-                <ul class="mt-1 space-y-1 p-1.5 bg-black/10 rounded-[1.25rem] border border-black/5 shadow-inner">
+            <div class="submenu-container overflow-hidden max-h-0">
+                <ul class="mt-1 space-y-1 p-1.5 bg-black/10 rounded-[1.25rem] border border-black/5">
                     <li>
-                        <a href="/admin/profil_perusahaan" class="flex items-center gap-4 px-3 min-h-[48px] rounded-xl font-bold text-sm transition-all interactive-element focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white {{ request()->is('admin/profil_perusahaan') ? 'bg-admin-sideActive text-white shadow-[inset_0_-3px_4px_rgba(0,0,0,0.15),inset_0_3px_4px_rgba(255,255,255,0.3)] border border-white/20' : 'text-white/70 hover:bg-white/10 hover:text-white' }}">
-                            <i class="ph ph-storefront text-xl {{ request()->is('admin/profil_perusahaan') ? 'text-white' : '' }}"></i>
-                            <span>Profil Perusahaan</span>
+                        <a href="/admin/profil_perusahaan" class="flex items-center gap-3.5 px-3 min-h-[46px] rounded-xl font-bold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white {{ request()->is('admin/profil_perusahaan') ? 'bg-admin-sideActive text-white border border-white/20' : 'text-white/75 hover:bg-white/10 hover:text-white' }}">
+                            <i class="ph ph-storefront text-xl shrink-0"></i>
+                            <span class="truncate">Profil Perusahaan</span>
                         </a>
                     </li>
                     <li>
-                        <a href="/admin/operasional_libur" class="flex items-center gap-4 px-3 min-h-[48px] rounded-xl font-bold text-sm transition-all interactive-element focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white {{ request()->is('admin/operasional_libur') ? 'bg-admin-sideActive text-white shadow-[inset_0_-3px_4px_rgba(0,0,0,0.15),inset_0_3px_4px_rgba(255,255,255,0.3)] border border-white/20' : 'text-white/70 hover:bg-white/10 hover:text-white' }}">
-                            <i class="ph ph-calendar-check text-xl {{ request()->is('admin/operasional_libur') ? 'text-white' : '' }}"></i>
-                            <span>Operasional & Libur</span>
+                        <a href="/admin/operasional_libur" class="flex items-center gap-3.5 px-3 min-h-[46px] rounded-xl font-bold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white {{ request()->is('admin/operasional_libur') ? 'bg-admin-sideActive text-white border border-white/20' : 'text-white/75 hover:bg-white/10 hover:text-white' }}">
+                            <i class="ph ph-calendar-check text-xl shrink-0"></i>
+                            <span class="truncate">Operasional & Libur</span>
                         </a>
                     </li>
                 </ul>
@@ -135,16 +171,16 @@
 
         <!-- MODULE: WHATSAPP BOT -->
         <div class="menu-group">
-            <button type="button" class="btn-toggle-menu w-full min-h-[48px] flex items-center justify-between px-4 py-3 rounded-2xl transition-all interactive-element focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white text-white/90 hover:bg-white/10" aria-expanded="false">
-                <span class="text-xs font-black text-admin-accent uppercase tracking-[0.15em] drop-shadow-sm">WhatsApp Bot</span>
-                <i class="ph ph-caret-down text-sm transition-transform duration-300 icon-caret"></i>
+            <button type="button" class="btn-toggle-menu w-full min-h-[44px] flex items-center justify-between px-3.5 py-2.5 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white text-white/90 hover:bg-white/10" aria-expanded="false">
+                <span class="text-xs font-black text-admin-accent uppercase tracking-[0.15em] truncate">WhatsApp Bot</span>
+                <i class="ph ph-caret-down text-sm icon-caret shrink-0"></i>
             </button>
-            <div class="submenu-container overflow-hidden transition-all duration-300 max-h-0">
-                <ul class="mt-1 space-y-1 p-1.5 bg-black/10 rounded-[1.25rem] border border-black/5 shadow-inner">
+            <div class="submenu-container overflow-hidden max-h-0">
+                <ul class="mt-1 space-y-1 p-1.5 bg-black/10 rounded-[1.25rem] border border-black/5">
                     <li>
-                        <a href="/admin/template_pesan" class="flex items-center gap-4 px-3 min-h-[48px] rounded-xl font-bold text-sm transition-all interactive-element focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white {{ request()->is('admin/template_pesan') ? 'bg-admin-sideActive text-white shadow-[inset_0_-3px_4px_rgba(0,0,0,0.15),inset_0_3px_4px_rgba(255,255,255,0.3)] border border-white/20' : 'text-white/70 hover:bg-white/10 hover:text-white' }}">
-                            <i class="ph ph-chat-centered-text text-xl {{ request()->is('admin/template_pesan') ? 'text-white' : '' }}"></i>
-                            <span>Template Pesan</span>
+                        <a href="/admin/template_pesan" class="flex items-center gap-3.5 px-3 min-h-[46px] rounded-xl font-bold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white {{ request()->is('admin/template_pesan') ? 'bg-admin-sideActive text-white border border-white/20' : 'text-white/75 hover:bg-white/10 hover:text-white' }}">
+                            <i class="ph ph-chat-centered-text text-xl shrink-0"></i>
+                            <span class="truncate">Template Pesan</span>
                         </a>
                     </li>
                 </ul>
@@ -153,22 +189,22 @@
 
         <!-- MODULE: KELOLA AKUN -->
         <div class="menu-group pb-4">
-            <button type="button" class="btn-toggle-menu w-full min-h-[48px] flex items-center justify-between px-4 py-3 rounded-2xl transition-all interactive-element focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white text-white/90 hover:bg-white/10" aria-expanded="false">
-                <span class="text-xs font-black text-admin-accent uppercase tracking-[0.15em] drop-shadow-sm">Kelola Akun</span>
-                <i class="ph ph-caret-down text-sm transition-transform duration-300 icon-caret"></i>
+            <button type="button" class="btn-toggle-menu w-full min-h-[44px] flex items-center justify-between px-3.5 py-2.5 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white text-white/90 hover:bg-white/10" aria-expanded="false">
+                <span class="text-xs font-black text-admin-accent uppercase tracking-[0.15em] truncate">Kelola Akun</span>
+                <i class="ph ph-caret-down text-sm icon-caret shrink-0"></i>
             </button>
-            <div class="submenu-container overflow-hidden transition-all duration-300 max-h-0">
-                <ul class="mt-1 space-y-1 p-1.5 bg-black/10 rounded-[1.25rem] border border-black/5 shadow-inner">
+            <div class="submenu-container overflow-hidden max-h-0">
+                <ul class="mt-1 space-y-1 p-1.5 bg-black/10 rounded-[1.25rem] border border-black/5">
                     <li>
-                        <a href="/admin/kelola-akses" class="flex items-center gap-4 px-3 min-h-[48px] rounded-xl font-bold text-sm transition-all interactive-element focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white {{ request()->is('admin/kelola-akses*') ? 'bg-admin-sideActive text-white shadow-[inset_0_-3px_4px_rgba(0,0,0,0.15),inset_0_3px_4px_rgba(255,255,255,0.3)] border border-white/20' : 'text-white/70 hover:bg-white/10 hover:text-white' }}">
-                            <i class="ph ph-shield-check text-xl {{ request()->is('admin/kelola-akses*') ? 'text-white' : '' }}"></i>
-                            <span>Kelola Akses</span>
+                        <a href="/admin/kelola-akses" class="flex items-center gap-3.5 px-3 min-h-[46px] rounded-xl font-bold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white {{ request()->is('admin/kelola-akses*') ? 'bg-admin-sideActive text-white border border-white/20' : 'text-white/75 hover:bg-white/10 hover:text-white' }}">
+                            <i class="ph ph-shield-check text-xl shrink-0"></i>
+                            <span class="truncate">Kelola Akses</span>
                         </a>
                     </li>
                     <li>
-                        <a href="/admin/pelanggan" class="flex items-center gap-4 px-3 min-h-[48px] rounded-xl font-bold text-sm transition-all interactive-element focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white {{ request()->is('admin/pelanggan*') ? 'bg-admin-sideActive text-white shadow-[inset_0_-3px_4px_rgba(0,0,0,0.15),inset_0_3px_4px_rgba(255,255,255,0.3)] border border-white/20' : 'text-white/70 hover:bg-white/10 hover:text-white' }}">
-                            <i class="ph ph-users text-xl {{ request()->is('admin/pelanggan*') ? 'text-white' : '' }}"></i>
-                            <span>Daftar Pelanggan</span>
+                        <a href="/admin/pelanggan" class="flex items-center gap-3.5 px-3 min-h-[46px] rounded-xl font-bold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white {{ request()->is('admin/pelanggan*') ? 'bg-admin-sideActive text-white border border-white/20' : 'text-white/75 hover:bg-white/10 hover:text-white' }}">
+                            <i class="ph ph-users text-xl shrink-0"></i>
+                            <span class="truncate">Daftar Pelanggan</span>
                         </a>
                     </li>
                 </ul>
@@ -178,9 +214,16 @@
     </nav>
 </aside>
 
+<style>
+    @media (min-width: 1024px) {
+        #sidebar.is-hidden-desktop {
+            display: none !important;
+        }
+    }
+</style>
+
 <script>
     (() => {
-        const boundListeners = [];
         let badgeFetchController = null;
 
         function updateSidebarRefundBadge(count) {
@@ -191,36 +234,29 @@
             if (badge) {
                 badge.textContent = String(parsedCount);
                 badge.title = `${parsedCount} pesanan menunggu pengembalian dana`;
-                if (parsedCount > 0) {
-                    badge.classList.remove('hidden');
-                    badge.classList.add('inline-flex');
-                } else {
-                    badge.classList.remove('inline-flex');
-                    badge.classList.add('hidden');
-                }
+                badge.classList.toggle('hidden', parsedCount === 0);
+                badge.classList.toggle('inline-flex', parsedCount > 0);
             }
 
             if (dot) {
-                if (parsedCount > 0) {
-                    dot.classList.remove('hidden');
-                    dot.classList.add('inline-flex');
-                } else {
-                    dot.classList.remove('inline-flex');
-                    dot.classList.add('hidden');
-                }
+                dot.classList.toggle('hidden', parsedCount === 0);
+                dot.classList.toggle('inline-flex', parsedCount > 0);
             }
         }
 
-        function handleRefundUpdatedEvent(e) {
-            if (e && e.detail && typeof e.detail.pending_count !== 'undefined') {
-                updateSidebarRefundBadge(e.detail.pending_count);
-            }
+        function setGroupExpanded(group, expanded) {
+            const btn = group.querySelector('.btn-toggle-menu');
+            const container = group.querySelector('.submenu-container');
+            const caret = group.querySelector('.icon-caret');
+            if (!btn || !container || !caret) return;
+
+            btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+            container.style.maxHeight = expanded ? (container.scrollHeight + 'px') : '0px';
+            caret.classList.toggle('rotate-180', expanded);
         }
 
         async function syncRefundCountFromApi() {
-            if (badgeFetchController) {
-                badgeFetchController.abort();
-            }
+            if (badgeFetchController) badgeFetchController.abort();
             badgeFetchController = new AbortController();
 
             try {
@@ -236,82 +272,40 @@
                     updateSidebarRefundBadge(json.data.pending_count);
                 }
             } catch (err) {
-                if (err.name !== 'AbortError') {
-                    // Silent fail untuk background badge check
-                }
+                // Silent fail
             }
         }
 
-        function initSidebar() {
-            const groups = document.querySelectorAll('.menu-group');
+        document.addEventListener('DOMContentLoaded', () => {
+            const groups = Array.from(document.querySelectorAll('.menu-group'));
 
             groups.forEach(group => {
+                const hasActiveLink = Boolean(group.querySelector('a[class*="bg-admin-sideActive"]'));
+                setGroupExpanded(group, hasActiveLink);
+
                 const btn = group.querySelector('.btn-toggle-menu');
-                const container = group.querySelector('.submenu-container');
-                const caret = group.querySelector('.icon-caret');
-                if (!btn || !container || !caret) return;
+                if (!btn) return;
 
-                const hasActiveLink = container.querySelector('a[class*="bg-admin-sideActive"]');
-
-                if (hasActiveLink) {
-                    btn.setAttribute('aria-expanded', 'true');
-                    container.style.maxHeight = container.scrollHeight + 'px';
-                    caret.classList.add('rotate-180');
-                } else {
-                    btn.setAttribute('aria-expanded', 'false');
-                    container.style.maxHeight = '0px';
-                    caret.classList.remove('rotate-180');
-                }
-
-                const onToggleClick = () => {
+                btn.addEventListener('click', () => {
                     const isExpanded = btn.getAttribute('aria-expanded') === 'true';
-
-                    groups.forEach(otherGroup => {
-                        if (otherGroup !== group) {
-                            const otherBtn = otherGroup.querySelector('.btn-toggle-menu');
-                            const otherContainer = otherGroup.querySelector('.submenu-container');
-                            const otherCaret = otherGroup.querySelector('.icon-caret');
-                            if (otherBtn && otherContainer && otherCaret) {
-                                otherBtn.setAttribute('aria-expanded', 'false');
-                                otherContainer.style.maxHeight = '0px';
-                                otherCaret.classList.remove('rotate-180');
-                            }
-                        }
+                    groups.forEach(other => {
+                        if (other !== group) setGroupExpanded(other, false);
                     });
-
-                    if (!isExpanded) {
-                        btn.setAttribute('aria-expanded', 'true');
-                        container.style.maxHeight = container.scrollHeight + 'px';
-                        caret.classList.add('rotate-180');
-                    } else {
-                        btn.setAttribute('aria-expanded', 'false');
-                        container.style.maxHeight = '0px';
-                        caret.classList.remove('rotate-180');
-                    }
-                };
-
-                btn.addEventListener('click', onToggleClick);
-                boundListeners.push({ el: btn, type: 'click', fn: onToggleClick });
+                    setGroupExpanded(group, !isExpanded);
+                });
             });
 
-            window.addEventListener('refund:updated', handleRefundUpdatedEvent);
-            boundListeners.push({ el: window, type: 'refund:updated', fn: handleRefundUpdatedEvent });
+            window.addEventListener('refund:updated', (e) => {
+                if (e && e.detail && typeof e.detail.pending_count !== 'undefined') {
+                    updateSidebarRefundBadge(e.detail.pending_count);
+                }
+            });
 
             syncRefundCountFromApi();
-        }
+        }, { once: true });
 
-        function cleanupSidebar() {
-            if (badgeFetchController) {
-                badgeFetchController.abort();
-                badgeFetchController = null;
-            }
-            while (boundListeners.length > 0) {
-                const item = boundListeners.pop();
-                item.el.removeEventListener(item.type, item.fn);
-            }
-        }
-
-        document.addEventListener('DOMContentLoaded', initSidebar, { once: true });
-        window.addEventListener('pagehide', cleanupSidebar, { once: true });
+        window.addEventListener('pagehide', () => {
+            if (badgeFetchController) badgeFetchController.abort();
+        }, { once: true });
     })();
 </script>

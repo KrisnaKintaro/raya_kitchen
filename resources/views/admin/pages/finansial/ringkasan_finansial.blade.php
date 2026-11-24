@@ -7,7 +7,6 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 <style>
 :root {
-    /* 60-30-10 Claymorphism Token Engine */
     --clay-bg-60: #F5F2F8;
     --clay-surface-30: #FFFFFF;
     --clay-surface-lilac: #F9F6FC;
@@ -17,16 +16,10 @@
     --clay-text-main: #2D2A32;
     --clay-text-muted: #6E6A75;
 
-    /* Semantic Fintech Accents */
     --clay-emerald-main: #059669;
-    --clay-emerald-soft: #ECFDF5;
-    --clay-emerald-tint: #D1FAE5;
     --clay-amber-main: #D97706;
-    --clay-amber-soft: #FFFBEB;
-    --clay-amber-tint: #FEF3C7;
     --clay-rose-main: #E11D48;
 
-    /* Tactile 3D Clay Shadows */
     --clay-shadow-card:
         inset 0 -5px 8px rgba(147, 104, 183, 0.1),
         inset 0 5px 8px rgba(255, 255, 255, 0.98),
@@ -51,6 +44,11 @@
         inset 0 3px 5px rgba(255, 255, 255, 0.38),
         0 6px 14px rgba(147, 104, 183, 0.28);
 
+    --clay-shadow-btn-emerald:
+        inset 0 -3px 5px rgba(6, 95, 70, 0.2),
+        inset 0 3px 5px rgba(255, 255, 255, 0.4),
+        0 6px 14px rgba(5, 150, 105, 0.24);
+
     --clay-shadow-btn-amber:
         inset 0 -3px 5px rgba(146, 64, 14, 0.2),
         inset 0 3px 5px rgba(255, 255, 255, 0.45),
@@ -60,13 +58,11 @@
     --clay-radius-md: clamp(1rem, 1.4vw, 1.35rem);
 }
 
-/* Fluid Typography & Tabular Numerals for Financial Precision */
 .fluid-h2 { font-size: clamp(1.125rem, 1.1vw + 0.85rem, 1.45rem); line-height: 1.25; }
 .fluid-stat-lg { font-size: clamp(1.65rem, 2.2vw + 1rem, 2.45rem); line-height: 1.12; font-variant-numeric: tabular-nums; }
 .fluid-stat-md { font-size: clamp(1.35rem, 1.5vw + 0.85rem, 1.85rem); line-height: 1.18; font-variant-numeric: tabular-nums; }
 .num-tabular { font-variant-numeric: tabular-nums; }
 
-/* Claymorphism Surfaces */
 .clay-card {
     background-color: var(--clay-surface-30);
     border: 2px solid #FFFFFF;
@@ -122,6 +118,16 @@
     background-color: var(--clay-accent-hover);
 }
 
+.clay-btn-emerald {
+    background-color: var(--clay-emerald-main);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: var(--clay-shadow-btn-emerald);
+}
+.clay-btn-emerald:hover:not(:disabled) {
+    background-color: #047857;
+}
+
 .clay-btn-amber {
     background-color: var(--clay-amber-main);
     color: #FFFFFF;
@@ -132,18 +138,8 @@
     background-color: #B45309;
 }
 
-/* 5-State Feedback Loop & Fitts's Law (Min 44x44px) */
 .ux-interactive {
-    min-height: 44px;
-    min-width: 44px;
-    will-change: transform, opacity;
-    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
-}
-.ux-interactive:hover:not(:disabled) {
-    transform: translateY(-3px);
-}
-.ux-interactive:active:not(:disabled) {
-    transform: scale(0.95);
+    min-height: 40px;
 }
 .ux-interactive:focus-visible {
     outline: 3px solid var(--clay-accent-10);
@@ -152,48 +148,6 @@
 .ux-interactive:disabled {
     opacity: 0.45;
     cursor: not-allowed;
-}
-
-/* Staggered Entrance (60fps transform & opacity only) */
-@keyframes clayFadeUp {
-    from { opacity: 0; transform: translateY(14px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-.stagger-item {
-    opacity: 0;
-    will-change: transform, opacity;
-    animation: clayFadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-.delay-1 { animation-delay: 40ms; }
-.delay-2 { animation-delay: 90ms; }
-.delay-3 { animation-delay: 140ms; }
-.delay-4 { animation-delay: 190ms; }
-.delay-5 { animation-delay: 240ms; }
-
-.custom-cb {
-    appearance: none;
-    width: 1.25rem;
-    height: 1.25rem;
-    border: 2px solid #CBD5E1;
-    border-radius: 0.4rem;
-    cursor: pointer;
-    position: relative;
-    transition: transform 0.15s ease, opacity 0.15s ease;
-}
-.custom-cb:checked {
-    background-color: var(--clay-accent-10);
-    border-color: var(--clay-accent-10);
-}
-.custom-cb:checked::after {
-    content: '';
-    position: absolute;
-    left: 5px;
-    top: 1px;
-    width: 5px;
-    height: 10px;
-    border: solid #FFFFFF;
-    border-width: 0 2px 2px 0;
-    transform: rotate(45deg);
 }
 
 .flatpickr-calendar {
@@ -206,15 +160,6 @@
     background: var(--clay-accent-10) !important;
     border-color: var(--clay-accent-10) !important;
     color: #FFFFFF !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *, ::before, ::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
 }
 
 @media print {
@@ -242,7 +187,7 @@
     <!-- ===================================================================== -->
     <!-- LAPIS 1: FILTER UNIVERSAL & CONTROL COCKPIT                           -->
     <!-- ===================================================================== -->
-    <section aria-label="Filter Universal Dashboard" class="clay-card p-5 lg:p-6 mb-7 stagger-item delay-1 no-print">
+    <section aria-label="Filter Universal Dashboard" class="clay-card p-5 lg:p-6 mb-7 no-print">
         <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-5">
 
             <!-- Kiri: Identitas Panel & Indikator Periode Aktif -->
@@ -301,7 +246,7 @@
     <!-- ===================================================================== -->
     <!-- LAPIS 2A: AKUMULASI SEMUA LINI MASA (TACTILE CLAY VAULT CARDS)        -->
     <!-- ===================================================================== -->
-    <div class="mb-3.5 flex flex-wrap items-center justify-between gap-2 stagger-item delay-2">
+    <div class="mb-3.5 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
             <span class="w-8 h-8 rounded-xl clay-well flex items-center justify-center text-admin-sideBg">
                 <i class="ph ph-infinity text-base"></i>
@@ -313,11 +258,10 @@
         </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8 stagger-item delay-2">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
 
-        <!-- KARTU 1: ALL-TIME KAS MASUK (TACTILE EMERALD CLAY VAULT) -->
+        <!-- KARTU 1: ALL-TIME KAS MASUK -->
         <article class="clay-vault-emerald p-6 lg:p-7 flex flex-col justify-between relative overflow-hidden">
-            <!-- Top Row: Icon Squircle, Label & Order Counter Badge -->
             <div class="flex flex-wrap justify-between items-start gap-4 mb-5">
                 <div class="flex items-center gap-3.5">
                     <div class="w-13 h-13 p-3 clay-icon-squircle bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
@@ -332,31 +276,31 @@
                     </div>
                 </div>
 
-                <div class="clay-badge-pill px-3.5 py-1.5 rounded-2xl bg-white/90 flex items-center gap-2">
-                    <i class="ph ph-check-circle text-emerald-600 text-base"></i>
-                    <span class="text-xs font-black text-admin-textMain num-tabular" id="alltime-orders-count">0 Order Sukses</span>
-                </div>
+                <a href="/admin/laporan/pendapatan" data-report-link="pendapatan" class="ux-interactive clay-btn-emerald px-4 py-2 rounded-2xl text-xs font-black inline-flex items-center gap-2 no-print">
+                    <span>Laporan Pendapatan</span>
+                    <i class="ph ph-arrow-up-right text-sm"></i>
+                </a>
             </div>
 
-            <!-- Middle Row: Primary Figure & Live Composition Progress Bar -->
             <div class="mb-5">
-                <p class="text-[11px] font-bold text-admin-textMuted mb-1">Akumulasi Dana Bersih Masuk (Lunas + DP):</p>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                    <p class="text-[11px] font-bold text-admin-textMuted">Akumulasi Dana Bersih Masuk (Lunas + DP):</p>
+                    <span class="text-xs font-black text-emerald-700 num-tabular" id="alltime-orders-count">0 Order Sukses</span>
+                </div>
                 <h3 class="fluid-stat-lg font-black text-emerald-700 tracking-tight" id="alltime-revenue-total">Rp 0</h3>
 
-                <!-- Tactile Composition Bar -->
                 <div class="mt-3.5">
                     <div class="flex justify-between items-center text-[10px] font-black uppercase tracking-wider text-admin-textMuted mb-1.5">
                         <span id="alltime-rev-lunas-pct">Lunas: 100%</span>
                         <span id="alltime-rev-dp-pct">DP Masuk: 0%</span>
                     </div>
                     <div class="w-full h-2.5 clay-well rounded-full overflow-hidden flex p-0.5 gap-0.5">
-                        <div id="bar-alltime-lunas" class="h-full bg-emerald-600 rounded-l-full transition-transform duration-300 origin-left" style="width: 100%"></div>
-                        <div id="bar-alltime-dp" class="h-full bg-teal-400 rounded-r-full transition-transform duration-300 origin-right" style="width: 0%"></div>
+                        <div id="bar-alltime-lunas" class="h-full bg-emerald-600 rounded-l-full" style="width: 100%"></div>
+                        <div id="bar-alltime-dp" class="h-full bg-teal-400 rounded-r-full" style="width: 0%"></div>
                     </div>
                 </div>
             </div>
 
-            <!-- Bottom Row: Recessed Clay Well Breakdown -->
             <div class="clay-well p-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div class="bg-white/85 p-3 rounded-xl border border-white flex flex-col justify-between">
                     <div class="flex items-center justify-between gap-2 mb-1">
@@ -376,9 +320,8 @@
             </div>
         </article>
 
-        <!-- KARTU 2: ALL-TIME PIUTANG / TAGIHAN GANTUNG (TACTILE AMBER CLAY VAULT) -->
+        <!-- KARTU 2: ALL-TIME PIUTANG / TAGIHAN GANTUNG -->
         <article class="clay-vault-amber p-6 lg:p-7 flex flex-col justify-between relative overflow-hidden">
-            <!-- Top Row: Icon Squircle, Label & Action CTA -->
             <div class="flex flex-wrap justify-between items-start gap-4 mb-5">
                 <div class="flex items-center gap-3.5">
                     <div class="w-13 h-13 p-3 clay-icon-squircle bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
@@ -393,36 +336,33 @@
                     </div>
                 </div>
 
-                <button type="button" id="btn-jump-piutang" class="ux-interactive clay-btn-amber px-4 py-2 rounded-2xl text-xs font-black inline-flex items-center gap-2 no-print">
-                    <span>Tampilkan di Tabel</span>
-                    <i class="ph ph-arrow-down-right text-sm"></i>
-                </button>
+                <a href="/admin/laporan/piutang" data-report-link="piutang" class="ux-interactive clay-btn-amber px-4 py-2 rounded-2xl text-xs font-black inline-flex items-center gap-2 no-print">
+                    <span>Laporan Piutang</span>
+                    <i class="ph ph-arrow-up-right text-sm"></i>
+                </a>
             </div>
 
-            <!-- Middle Row: Primary Figure & Live Composition Progress Bar -->
             <div class="mb-5">
                 <p class="text-[11px] font-bold text-admin-textMuted mb-1">Akumulasi Dana Menunggu Pelunasan Pelanggan:</p>
                 <h3 class="fluid-stat-lg font-black text-amber-700 tracking-tight" id="alltime-unpaid-total">Rp 0</h3>
 
-                <!-- Tactile Composition Bar -->
                 <div class="mt-3.5">
                     <div class="flex justify-between items-center text-[10px] font-black uppercase tracking-wider text-admin-textMuted mb-1.5">
                         <span id="alltime-unp-dp-pct">Sisa DP (70%): 100%</span>
                         <span id="alltime-unp-full-pct">Unpaid: 0%</span>
                     </div>
                     <div class="w-full h-2.5 clay-well rounded-full overflow-hidden flex p-0.5 gap-0.5">
-                        <div id="bar-alltime-unp-dp" class="h-full bg-amber-500 rounded-l-full transition-transform duration-300 origin-left" style="width: 100%"></div>
-                        <div id="bar-alltime-unp-full" class="h-full bg-rose-500 rounded-r-full transition-transform duration-300 origin-right" style="width: 0%"></div>
+                        <div id="bar-alltime-unp-dp" class="h-full bg-amber-500 rounded-l-full" style="width: 100%"></div>
+                        <div id="bar-alltime-unp-full" class="h-full bg-rose-500 rounded-r-full" style="width: 0%"></div>
                     </div>
                 </div>
             </div>
 
-            <!-- Bottom Row: Recessed Clay Well Breakdown -->
             <div class="clay-well p-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div class="bg-white/85 p-3 rounded-xl border border-white flex flex-col justify-between">
                     <div class="flex items-center justify-between gap-2 mb-1">
                         <span class="text-[11px] font-bold text-admin-textMuted">Sisa Pelunasan DP (70%)</span>
-                        <i class="ph ph-Split-horizontal text-amber-600 text-sm"></i>
+                        <i class="ph ph-split-horizontal text-amber-600 text-sm"></i>
                     </div>
                     <span class="text-sm sm:text-base font-black text-amber-700 num-tabular" id="alltime-unpaid-dp">Rp 0</span>
                 </div>
@@ -442,7 +382,7 @@
     <!-- ===================================================================== -->
     <!-- LAPIS 2B: METRIK BERDASARKAN FILTER TANGGAL & CHANNEL                 -->
     <!-- ===================================================================== -->
-    <div class="mb-3.5 flex items-center justify-between stagger-item delay-3">
+    <div class="mb-3.5 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
             <span class="w-8 h-8 rounded-xl clay-well flex items-center justify-center text-emerald-600">
                 <i class="ph ph-funnel text-base"></i>
@@ -454,7 +394,7 @@
         </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 stagger-item delay-3">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         <!-- Card 1: Kas Masuk Terfilter -->
         <div class="clay-card p-6 flex flex-col justify-between">
             <div class="flex justify-between items-start mb-4">
@@ -466,10 +406,14 @@
             <div>
                 <p class="text-[11px] font-black text-admin-textMuted uppercase tracking-wider mb-1">Kas Masuk (Sesuai Filter)</p>
                 <h3 class="fluid-stat-md font-black text-admin-textMain tracking-tight mb-3" id="filtered-revenue-total">Rp 0</h3>
-                <div class="clay-well p-3 flex justify-between text-xs font-bold text-admin-textMuted">
+                <div class="clay-well p-3 flex justify-between text-xs font-bold text-admin-textMuted mb-3">
                     <span>Lunas: <strong class="text-admin-sideBg num-tabular" id="filtered-revenue-lunas">Rp 0</strong></span>
                     <span>DP 30%: <strong class="text-teal-600 num-tabular" id="filtered-revenue-dp">Rp 0</strong></span>
                 </div>
+                <a href="/admin/laporan/pendapatan" data-report-link="pendapatan" class="inline-flex items-center gap-1 text-xs font-black text-emerald-700 hover:underline no-print">
+                    <span>Buka rincian kas masuk</span>
+                    <i class="ph ph-arrow-right text-sm"></i>
+                </a>
             </div>
         </div>
 
@@ -484,28 +428,36 @@
             <div>
                 <p class="text-[11px] font-black text-admin-textMuted uppercase tracking-wider mb-1">Tagihan Gantung (Sesuai Filter)</p>
                 <h3 class="fluid-stat-md font-black text-amber-600 tracking-tight mb-3" id="filtered-unpaid-total">Rp 0</h3>
-                <div class="clay-well p-3 flex justify-between text-xs font-bold text-admin-textMuted">
+                <div class="clay-well p-3 flex justify-between text-xs font-bold text-admin-textMuted mb-3">
                     <span>Sisa DP: <strong class="text-orange-600 num-tabular" id="filtered-unpaid-dp">Rp 0</strong></span>
                     <span>Unpaid: <strong class="text-rose-600 num-tabular" id="filtered-unpaid-full">Rp 0</strong></span>
                 </div>
+                <a href="/admin/laporan/piutang" data-report-link="piutang" class="inline-flex items-center gap-1 text-xs font-black text-amber-700 hover:underline no-print">
+                    <span>Lihat daftar piutang</span>
+                    <i class="ph ph-arrow-right text-sm"></i>
+                </a>
             </div>
         </div>
 
-        <!-- Card 3: Volume Transaksi & Rata-Rata Order -->
+        <!-- Card 3: Volume Transaksi & Pembatalan -->
         <div class="clay-card p-6 flex flex-col justify-between">
             <div class="flex justify-between items-start mb-4">
                 <div class="w-12 h-12 clay-icon-squircle bg-purple-50 text-admin-sideBg flex items-center justify-center">
                     <i class="ph ph-receipt text-2xl"></i>
                 </div>
-                <span class="clay-badge-pill px-3 py-1 rounded-xl text-xs font-black bg-rose-50 text-rose-600 num-tabular" id="filtered-cancelled-badge">0 Dibatalkan</span>
+                <a href="/admin/laporan/pembatalan-refund" data-report-link="pembatalan-refund" class="clay-badge-pill px-3 py-1 rounded-xl text-xs font-black bg-rose-50 hover:bg-rose-100 text-rose-600 num-tabular" id="filtered-cancelled-badge">0 Dibatalkan</a>
             </div>
             <div>
                 <p class="text-[11px] font-black text-admin-textMuted uppercase tracking-wider mb-1">Transaksi Sukses (Sesuai Filter)</p>
                 <h3 class="fluid-stat-md font-black text-admin-textMain tracking-tight mb-3" id="filtered-success-orders">0 Order</h3>
-                <div class="clay-well p-3 flex justify-between text-xs font-bold text-admin-textMuted">
+                <div class="clay-well p-3 flex justify-between text-xs font-bold text-admin-textMuted mb-3">
                     <span>Rata-rata: <strong class="text-admin-sideBg num-tabular" id="filtered-aov">Rp 0</strong></span>
                     <span>Unpaid: <strong class="text-rose-600 num-tabular" id="filtered-unpaid-count">0 Order</strong></span>
                 </div>
+                <a href="/admin/laporan/pembatalan-refund" data-report-link="pembatalan-refund" class="inline-flex items-center gap-1 text-xs font-black text-rose-600 hover:underline no-print">
+                    <span>Audit laporan batal & refund</span>
+                    <i class="ph ph-arrow-right text-sm"></i>
+                </a>
             </div>
         </div>
     </div>
@@ -513,7 +465,7 @@
     <!-- ===================================================================== -->
     <!-- LAPIS 3: DUA GRAFIK RINCIAN KOMPONEN (MENGIKUTI FILTER UNIVERSAL)     -->
     <!-- ===================================================================== -->
-    <section aria-label="Grafik Kas Masuk dan Tagihan" class="clay-card p-6 lg:p-7 mb-8 stagger-item delay-4">
+    <section aria-label="Grafik Kas Masuk dan Tagihan" class="clay-card p-6 lg:p-7 mb-8">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 mb-6 border-b border-admin-border">
             <div class="flex items-start gap-3.5">
                 <div class="w-11 h-11 clay-icon-squircle bg-purple-50 text-admin-sideBg flex items-center justify-center shrink-0 mt-0.5">
@@ -584,35 +536,59 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- LAPIS 4: TOP 5 PRODUK PENYUMBANG OMZET & KOMPOSISI CHANNEL            -->
+    <!-- LAPIS 4: TOP 5 PRODUK (DIAGRAM BATANG) & KOMPOSISI CHANNEL            -->
     <!-- ===================================================================== -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8 stagger-item delay-4">
-        <div class="lg:col-span-2 clay-card p-6 lg:p-7">
-            <div class="flex items-center gap-3 mb-5">
-                <div class="w-10 h-10 clay-icon-squircle bg-purple-50 text-admin-sideBg flex items-center justify-center">
-                    <i class="ph ph-trophy text-xl"></i>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-4">
+        <!-- Diagram Batang Top 5 Varian Produk -->
+        <div class="lg:col-span-2 clay-card p-6 lg:p-7 flex flex-col justify-between">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 clay-icon-squircle bg-purple-50 text-admin-sideBg flex items-center justify-center shrink-0">
+                        <i class="ph ph-trophy text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 id="top-products-title" class="text-base font-black text-admin-textMain">5 Varian Produk Omzet Terbesar</h3>
+                        <p id="top-products-subtitle" class="text-xs font-bold text-admin-textMuted">Diagram batang omzet dari pesanan sukses (Lunas & DP) pada periode & channel terpilih.</p>
+                    </div>
                 </div>
-                <div>
-                    <h3 class="text-base font-black text-admin-textMain">5 Varian Produk Penyumbang Omzet Terbesar</h3>
-                    <p class="text-xs font-bold text-admin-textMuted">Dihitung dari pesanan sukses (Lunas & DP) pada rentang tanggal & channel terpilih.</p>
+
+                <div class="flex flex-wrap items-center gap-2 no-print">
+                    <!-- Switch Mode: Omzet vs Qty Terlaris -->
+                    <div class="clay-well p-1 flex items-center gap-1" role="group" aria-label="Mode Grafik Produk Teratas">
+                        <button type="button" data-top-mode="revenue" class="top-prod-mode-btn ux-interactive px-3 py-1.5 rounded-xl text-xs font-black bg-admin-sideBg text-white shadow-sm">
+                            Omzet (Rp)
+                        </button>
+                        <button type="button" data-top-mode="qty" class="top-prod-mode-btn ux-interactive px-3 py-1.5 rounded-xl text-xs font-black text-admin-textMuted hover:text-admin-textMain">
+                            Terlaris (Qty)
+                        </button>
+                    </div>
+
+                    <a href="/admin/laporan/penjualan" data-report-link="penjualan" class="ux-interactive px-3.5 py-2 rounded-xl bg-admin-bg hover:bg-admin-sideBg text-admin-sideBg hover:text-white border border-purple-200 font-black text-xs inline-flex items-center gap-1.5 shrink-0">
+                        <span>Laporan Penjualan</span>
+                        <i class="ph ph-arrow-up-right text-sm"></i>
+                    </a>
                 </div>
             </div>
-            <div id="top-products-container" class="space-y-3.5">
-                <div class="clay-well p-3.5 animate-pulse flex flex-col gap-2">
-                    <div class="h-3.5 bg-purple-200/60 rounded w-1/2"></div>
-                    <div class="h-2 bg-white rounded-full w-full"></div>
+
+            <!-- Canvas Diagram Batang -->
+            <div id="top-products-chart-wrapper" class="clay-well p-4">
+                <div class="w-full h-[300px] relative bg-white rounded-2xl p-3 border border-white shadow-sm">
+                    <canvas id="topProductsChartCanvas"></canvas>
                 </div>
-                <div class="clay-well p-3.5 animate-pulse flex flex-col gap-2">
-                    <div class="h-3.5 bg-purple-200/60 rounded w-2/3"></div>
-                    <div class="h-2 bg-white rounded-full w-full"></div>
-                </div>
+            </div>
+
+            <!-- Empty State Top 5 Produk -->
+            <div id="top-products-empty" class="hidden clay-well p-10 text-center flex-col items-center justify-center">
+                <i class="ph ph-chart-bar text-3xl text-admin-textMuted mb-2"></i>
+                <p class="text-xs font-bold text-admin-textMuted">Belum ada produk terjual (Lunas/DP) pada rentang tanggal & channel ini.</p>
             </div>
         </div>
 
+        <!-- Distribusi Channel & Akses Cepat Laporan -->
         <div class="clay-card p-6 lg:p-7 flex flex-col justify-between">
             <div>
                 <div class="flex items-center gap-3 mb-5">
-                    <div class="w-10 h-10 clay-icon-squircle bg-purple-50 text-admin-sideBg flex items-center justify-center">
+                    <div class="w-10 h-10 clay-icon-squircle bg-purple-50 text-admin-sideBg flex items-center justify-center shrink-0">
                         <i class="ph ph-share-network text-xl"></i>
                     </div>
                     <div>
@@ -650,127 +626,27 @@
                 </div>
             </div>
 
-            <div class="mt-6 pt-5 border-t border-admin-border no-print">
-                <button type="button" id="btn-export-csv" class="ux-interactive clay-btn-primary w-full px-5 py-3 rounded-2xl font-black text-xs sm:text-sm flex justify-between items-center">
+            <!-- Akses Cepat ke Modul Laporan -->
+            <div class="mt-6 pt-5 border-t border-admin-border space-y-2.5 no-print">
+                <p class="text-[11px] font-black uppercase tracking-wider text-admin-textMuted">Akses Cepat Laporan</p>
+                <a href="/admin/laporan/penjualan" data-report-link="penjualan" class="ux-interactive clay-btn-primary w-full px-4 py-2.5 rounded-2xl font-black text-xs sm:text-sm flex justify-between items-center">
                     <span class="flex items-center gap-2">
-                        <i class="ph ph-file-csv text-lg"></i>
-                        <span>Unduh Data Tabel (CSV)</span>
+                        <i class="ph ph-file-xls text-lg"></i>
+                        <span>Buka Laporan & Export</span>
                     </span>
-                    <i class="ph ph-download-simple text-base"></i>
-                </button>
+                    <i class="ph ph-arrow-right text-base"></i>
+                </a>
+                <a href="/admin/daftar_transaksi" class="ux-interactive w-full px-4 py-2.5 rounded-2xl bg-admin-bg hover:bg-purple-100 text-admin-sideBg border border-purple-200 font-black text-xs flex justify-between items-center">
+                    <span class="flex items-center gap-2">
+                        <i class="ph ph-clipboard-text text-base"></i>
+                        <span>Lihat Daftar Transaksi</span>
+                    </span>
+                    <i class="ph ph-arrow-right text-sm"></i>
+                </a>
             </div>
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- LAPIS 5: TABEL RIWAYAT PENJUALAN & STATUS TAGIHAN                     -->
-    <!-- ===================================================================== -->
-    <section id="section-tabel-riwayat" aria-label="Tabel Riwayat Penjualan" class="clay-card overflow-hidden flex flex-col stagger-item delay-5">
-
-        <!-- Header & Filter Tabel -->
-        <div class="p-6 border-b border-admin-border flex flex-col xl:flex-row xl:items-center justify-between gap-4 bg-admin-bg/40">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 clay-icon-squircle bg-white text-admin-sideBg flex items-center justify-center">
-                    <i class="ph ph-table text-xl"></i>
-                </div>
-                <div>
-                    <h2 class="text-base lg:text-lg font-black text-admin-textMain">Rincian Transaksi & Status Tagihan</h2>
-                    <p class="text-xs font-bold text-admin-textMuted">Menampilkan daftar pesanan sesuai rentang tanggal & channel di atas.</p>
-                </div>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-3 no-print">
-                <div class="relative min-w-[240px] flex-1 sm:flex-none">
-                    <i class="ph ph-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-base text-admin-textMuted pointer-events-none"></i>
-                    <input type="text" id="filter-search" aria-label="Cari pesanan" placeholder="Cari No. Order / Nama / WA..." class="ux-interactive w-full pl-10 pr-4 py-2.5 bg-white border border-admin-border rounded-2xl text-xs sm:text-sm font-bold text-admin-textMain focus:outline-none">
-                </div>
-
-                <div class="relative min-w-[195px]" id="wrapper-status">
-                    <button type="button" id="btn-status" aria-haspopup="true" aria-expanded="false" class="ux-interactive flex items-center justify-between w-full bg-white border border-admin-border text-admin-textMain text-xs sm:text-sm font-black rounded-2xl pl-4 pr-3 py-2.5">
-                        <span id="lbl-status" class="truncate">Semua Status Bayar</span>
-                        <i class="ph ph-caret-down text-admin-textMuted ml-2"></i>
-                    </button>
-
-                    <div id="menu-status" role="menu" class="absolute right-0 mt-2 w-64 clay-card p-3 hidden z-50 border border-admin-border">
-                        <div class="flex justify-between items-center pb-2 mb-2 border-b border-admin-border">
-                            <span class="text-[11px] font-black uppercase text-admin-textMuted">Filter Status (ESC tutup)</span>
-                            <button type="button" id="btn-close-status-menu" class="w-8 h-8 rounded-lg hover:bg-admin-bg flex items-center justify-center text-admin-textMuted" aria-label="Tutup Menu Filter">
-                                <i class="ph ph-x text-sm"></i>
-                            </button>
-                        </div>
-                        <label class="flex items-center gap-3 p-2.5 hover:bg-admin-bg rounded-xl cursor-pointer">
-                            <input type="checkbox" value="paid_full" class="cb-status custom-cb">
-                            <span class="text-xs font-black text-emerald-700">Lunas (100%)</span>
-                        </label>
-                        <label class="flex items-center gap-3 p-2.5 hover:bg-admin-bg rounded-xl cursor-pointer">
-                            <input type="checkbox" value="paid_dp" class="cb-status custom-cb">
-                            <span class="text-xs font-black text-amber-700">Bayar DP (Sisa Tagihan 70%)</span>
-                        </label>
-                        <label class="flex items-center gap-3 p-2.5 hover:bg-admin-bg rounded-xl cursor-pointer">
-                            <input type="checkbox" value="unpaid" class="cb-status custom-cb">
-                            <span class="text-xs font-black text-rose-600">Belum Bayar (Unpaid 100%)</span>
-                        </label>
-                        <div class="h-px bg-admin-border my-1"></div>
-                        <label class="flex items-center gap-3 p-2.5 hover:bg-admin-bg rounded-xl cursor-pointer">
-                            <input type="checkbox" value="dibatalkan" class="cb-status custom-cb">
-                            <span class="text-xs font-black text-slate-500">Pesanan Dibatalkan</span>
-                        </label>
-                    </div>
-                </div>
-
-                <button type="button" id="btn-reset-table-filter" class="ux-interactive px-4 py-2.5 bg-white hover:bg-admin-bg text-admin-textMuted font-black text-xs rounded-2xl border border-admin-border flex items-center gap-1.5">
-                    <i class="ph ph-arrow-counter-clockwise text-sm"></i>
-                    <span>Reset</span>
-                </button>
-            </div>
-        </div>
-
-        <!-- Tabel Data -->
-        <div class="overflow-x-auto hide-scrollbar w-full">
-            <table class="w-full text-sm text-left">
-                <thead class="text-[11px] text-admin-textMuted uppercase bg-admin-bg/60 border-b border-admin-border">
-                    <tr>
-                        <th scope="col" class="px-6 py-4 font-black tracking-wider">No. Pesanan</th>
-                        <th scope="col" class="px-6 py-4 font-black tracking-wider">Waktu Checkout</th>
-                        <th scope="col" class="px-6 py-4 font-black tracking-wider">Pelanggan</th>
-                        <th scope="col" class="px-6 py-4 font-black tracking-wider text-center">Channel & Metode</th>
-                        <th scope="col" class="px-6 py-4 font-black tracking-wider text-right">Kas Masuk</th>
-                        <th scope="col" class="px-6 py-4 font-black tracking-wider text-right">Sisa Tagihan</th>
-                        <th scope="col" class="px-6 py-4 font-black tracking-wider text-right">Total Nota</th>
-                        <th scope="col" class="px-6 py-4 font-black tracking-wider text-center">Status Bayar</th>
-                        <th scope="col" class="px-6 py-4 font-black tracking-wider text-center no-print">Aksi</th>
-                    </tr>
-                </thead>
-                <tbody id="table-body" class="divide-y divide-admin-border"></tbody>
-            </table>
-        </div>
-
-        <!-- Empty State Illustration -->
-        <div id="empty-state" class="hidden flex-col items-center justify-center py-16 px-4 text-center">
-            <div class="w-16 h-16 clay-well flex items-center justify-center mb-4 text-admin-textMuted">
-                <i class="ph ph-receipt-x text-3xl"></i>
-            </div>
-            <h3 class="text-base font-black text-admin-textMain mb-1">Tidak Ada Transaksi pada Filter Ini</h3>
-            <p class="text-xs font-bold text-admin-textMuted max-w-xs">Coba perluas rentang tanggal, ganti channel pesanan, atau klik tombol Reset di atas.</p>
-        </div>
-
-        <!-- Pagination Bar -->
-        <div class="p-5 border-t border-admin-border flex flex-col sm:flex-row items-center justify-between gap-3 bg-admin-bg/30 no-print">
-            <span class="text-xs font-bold text-admin-textMuted" id="pagination-info">Menampilkan 0 transaksi</span>
-            <div class="flex items-center gap-2">
-                <button type="button" id="btn-prev-page" class="ux-interactive px-4 py-2 rounded-xl border border-admin-border bg-white text-xs font-black text-admin-textMain flex items-center gap-1.5">
-                    <i class="ph ph-caret-left text-sm"></i>
-                    <span>Sebelumnya</span>
-                </button>
-                <span id="page-indicator" class="text-xs font-black px-3 py-2 text-admin-sideBg num-tabular">Hal 1 / 1</span>
-                <button type="button" id="btn-next-page" class="ux-interactive px-4 py-2 rounded-xl border border-admin-border bg-white text-xs font-black text-admin-textMain flex items-center gap-1.5">
-                    <span>Selanjutnya</span>
-                    <i class="ph ph-caret-right text-sm"></i>
-                </button>
-            </div>
-        </div>
-
-    </section>
 @endsection
 
 @push('script')
@@ -784,6 +660,9 @@
 
     let revChartInstance = null;
     let unpaidChartInstance = null;
+    let topProductsChartInstance = null;
+    let topProductsMode = 'revenue';
+    let cachedTopProducts = { revenue: [], qty: [] };
     let fpUniversal = null;
     let activeAbortController = null;
     const activeTimers = new Set();
@@ -820,27 +699,11 @@
         order_source: 'all'
     };
 
-    let allTransactions = [];
-    let filteredTransactions = [];
-    let selectedStatuses = [];
-    let currentPage = 1;
-    const perPage = 6;
-
     const formatRupiah = (num) => new Intl.NumberFormat('id-ID', {
         style: 'currency',
         currency: 'IDR',
         minimumFractionDigits: 0
     }).format(Number(num) || 0);
-
-    function escapeHtml(str) {
-        if (str === null || str === undefined) return '';
-        return String(str)
-            .replace(/&/g, '&' + 'amp;')
-            .replace(/</g, '&' + 'lt;')
-            .replace(/>/g, '&' + 'gt;')
-            .replace(/"/g, '&' + 'quot;')
-            .replace(/'/g, '&' + '#039;');
-    }
 
     function showToast(title, message, isSuccess = true) {
         const toast = document.getElementById('ux-toast');
@@ -866,25 +729,27 @@
         }, 3200);
     }
 
-    function renderTableSkeleton() {
-        const tbody = document.getElementById('table-body');
-        if (!tbody) return;
-        tbody.innerHTML = [1, 2, 3, 4].map(() => `
-            <tr class="animate-pulse">
-                <td class="px-6 py-4"><div class="h-4 bg-purple-100 rounded w-28"></div></td>
-                <td class="px-6 py-4"><div class="h-3.5 bg-gray-100 rounded w-32"></div></td>
-                <td class="px-6 py-4">
-                    <div class="h-3.5 bg-gray-200 rounded w-28 mb-1.5"></div>
-                    <div class="h-3 bg-gray-100 rounded w-24"></div>
-                </td>
-                <td class="px-6 py-4 text-center"><div class="h-5 bg-purple-50 rounded-lg w-24 mx-auto"></div></td>
-                <td class="px-6 py-4 text-right"><div class="h-4 bg-emerald-50 rounded w-20 ml-auto"></div></td>
-                <td class="px-6 py-4 text-right"><div class="h-4 bg-amber-50 rounded w-20 ml-auto"></div></td>
-                <td class="px-6 py-4 text-right"><div class="h-4 bg-gray-100 rounded w-24 ml-auto"></div></td>
-                <td class="px-6 py-4 text-center"><div class="h-6 bg-gray-100 rounded-lg w-20 mx-auto"></div></td>
-                <td class="px-6 py-4 text-center"><div class="h-9 bg-purple-50 rounded-xl w-20 mx-auto"></div></td>
-            </tr>
-        `).join('');
+    // Sinkronkan query parameter (start_date, end_date, order_source) pada semua tombol direct laporan
+    function syncDirectReportLinks() {
+        const qs = new URLSearchParams({
+            start_date: filterState.start_date,
+            end_date: filterState.end_date,
+            order_source: filterState.order_source
+        }).toString();
+
+        const routeMap = {
+            penjualan: '/admin/laporan/penjualan',
+            pendapatan: '/admin/laporan/pendapatan',
+            piutang: '/admin/laporan/piutang',
+            'pembatalan-refund': '/admin/laporan/pembatalan-refund'
+        };
+
+        document.querySelectorAll('[data-report-link]').forEach((el) => {
+            const key = el.getAttribute('data-report-link');
+            if (routeMap[key]) {
+                el.setAttribute('href', `${routeMap[key]}?${qs}`);
+            }
+        });
     }
 
     // --- FETCH DATA REAL DARI CONTROLLER API ---
@@ -894,11 +759,11 @@
         }
         activeAbortController = new AbortController();
 
-        renderTableSkeleton();
+        syncDirectReportLinks();
 
         const loader = document.getElementById('global-loader');
         const loaderBar = document.getElementById('loader-bar');
-        if (loader) loader.classList.remove('opacity-0', 'pointer-events-none');
+        if (loader) loader.classList.remove('hidden');
         if (loaderBar) loaderBar.style.transform = 'scaleX(0.7)';
 
         const params = new URLSearchParams({
@@ -934,11 +799,9 @@
         .finally(() => {
             if (loaderBar) loaderBar.style.transform = 'scaleX(1)';
             registerTimeout(() => {
-                if (loader) loader.classList.add('opacity-0', 'pointer-events-none');
-                registerTimeout(() => {
-                    if (loaderBar) loaderBar.style.transform = 'scaleX(0)';
-                }, 200);
-            }, 300);
+                if (loader) loader.classList.add('hidden');
+                if (loaderBar) loaderBar.style.transform = 'scaleX(0)';
+            }, 250);
         });
     }
 
@@ -950,7 +813,7 @@
         const channelNames = { all: 'Semua Channel', web: 'Khusus Website', whatsapp: 'Khusus WA Bot' };
         document.getElementById('active-channel-badge').textContent = channelNames[filterState.order_source] || 'Semua Channel';
 
-        // 1. All-Time Stats & Dynamic Composition Bars
+        // 1. All-Time Stats
         const revTotalAll = Number(allTime.revenue_total || 0);
         const revLunasAll = Number(allTime.revenue_lunas || 0);
         const revDpAll    = Number(allTime.revenue_dp_paid || 0);
@@ -1004,19 +867,16 @@
         document.getElementById('filtered-unpaid-count').textContent    = `${filtered.unpaid_count || 0} Order`;
         document.getElementById('filtered-cancelled-badge').textContent = `${filtered.cancelled_count || 0} Dibatalkan`;
 
-        // 3. Render 2 Grafik
+        // 3. Render 2 Grafik Line
         renderBreakdownCharts(data.charts || {});
 
-        // 4. Render Top 5 Produk & Channel
-        renderTopProducts(data.top_products || []);
+        // 4. Render Diagram Batang Top 5 Produk & Channel
+        cachedTopProducts.revenue = Array.isArray(data.top_products) ? data.top_products : [];
+        cachedTopProducts.qty     = Array.isArray(data.top_products_by_qty) ? data.top_products_by_qty : cachedTopProducts.revenue;
+        renderTopProductsBarChart();
 
         document.getElementById('channel-web-count').textContent = `${data.channel_breakdown?.web_orders || 0} Order`;
         document.getElementById('channel-wa-count').textContent  = `${data.channel_breakdown?.whatsapp_orders || 0} Order`;
-
-        // 5. Render Tabel
-        allTransactions = data.transactions || [];
-        currentPage = 1;
-        applyTableFilters();
     }
 
     function renderBreakdownCharts(c) {
@@ -1140,145 +1000,118 @@
         });
     }
 
-    function renderTopProducts(list) {
-        const container = document.getElementById('top-products-container');
-        if (!container) return;
+    // --- DIAGRAM BATANG TOP 5 VARIAN PRODUK ---
+    function renderTopProductsBarChart() {
+        const wrapper  = document.getElementById('top-products-chart-wrapper');
+        const emptyEl  = document.getElementById('top-products-empty');
+        const canvas   = document.getElementById('topProductsChartCanvas');
+        const titleEl  = document.getElementById('top-products-title');
+        const subEl    = document.getElementById('top-products-subtitle');
+        if (!wrapper || !emptyEl || !canvas) return;
+
+        const isQtyMode = topProductsMode === 'qty';
+        const list = isQtyMode ? cachedTopProducts.qty : cachedTopProducts.revenue;
+
+        if (titleEl) {
+            titleEl.textContent = isQtyMode
+                ? '5 Varian Produk Terjual Paling Banyak'
+                : '5 Varian Produk Omzet Terbesar';
+        }
+        if (subEl) {
+            subEl.textContent = isQtyMode
+                ? 'Diagram batang kuantitas terjual (pcs) dari pesanan sukses pada periode & channel terpilih.'
+                : 'Diagram batang omzet dari pesanan sukses (Lunas & DP) pada periode & channel terpilih.';
+        }
+
+        if (topProductsChartInstance) {
+            topProductsChartInstance.destroy();
+            topProductsChartInstance = null;
+        }
 
         if (!list || list.length === 0) {
-            container.innerHTML = `
-                <div class="clay-well p-6 text-center">
-                    <i class="ph ph-package text-2xl text-admin-textMuted mb-1 block"></i>
-                    <p class="text-xs font-bold text-admin-textMuted">Belum ada produk terjual (Lunas/DP) pada rentang tanggal & channel ini.</p>
-                </div>
-            `;
+            wrapper.classList.add('hidden');
+            emptyEl.classList.remove('hidden');
+            emptyEl.classList.add('flex');
             return;
         }
 
-        container.innerHTML = list.map((p, i) => `
-            <div class="clay-well p-3.5">
-                <div class="flex justify-between items-center text-xs mb-1.5">
-                    <span class="font-black text-admin-textMain">${i + 1}. ${escapeHtml(p.name)} <span class="text-admin-textMuted font-bold">(${Number(p.qty)} pcs)</span></span>
-                    <span class="font-black text-admin-sideBg num-tabular">${formatRupiah(p.revenue)} (${Number(p.percentage)}%)</span>
-                </div>
-                <div class="w-full h-2 bg-white rounded-full overflow-hidden">
-                    <div class="h-full bg-admin-sideBg rounded-full" style="width: ${Math.min(100, Number(p.percentage))}%"></div>
-                </div>
-            </div>
-        `).join('');
-    }
+        emptyEl.classList.add('hidden');
+        emptyEl.classList.remove('flex');
+        wrapper.classList.remove('hidden');
 
-    function updateStatusLabel() {
-        const checkedBoxes = Array.from(document.querySelectorAll('.cb-status:checked'));
-        selectedStatuses = checkedBoxes.map((cb) => cb.value);
-
-        const lbl = document.getElementById('lbl-status');
-        if (!lbl) return;
-
-        if (selectedStatuses.length === 0) {
-            lbl.textContent = 'Semua Status Bayar';
-        } else if (selectedStatuses.length === 1) {
-            const nextSpan = checkedBoxes[0].nextElementSibling;
-            lbl.textContent = nextSpan ? nextSpan.textContent : '1 Status Dipilih';
-        } else {
-            lbl.textContent = `${selectedStatuses.length} Status Dipilih`;
-        }
-    }
-
-    function applyTableFilters() {
-        const searchEl = document.getElementById('filter-search');
-        const keyword = (searchEl ? searchEl.value : '').toLowerCase();
-
-        filteredTransactions = allTransactions.filter((item) => {
-            const matchSearch = (item.order_number || '').toLowerCase().includes(keyword) ||
-                                (item.recipient_name || '').toLowerCase().includes(keyword) ||
-                                (item.recipient_whatsapp || '').toLowerCase().includes(keyword);
-
-            let matchStatus = true;
-            if (selectedStatuses.length > 0) {
-                const actualStatus = item.order_status === 'dibatalkan'
-                    ? 'dibatalkan'
-                    : (item.payment_status === 'failed' ? 'unpaid' : item.payment_status);
-                matchStatus = selectedStatuses.includes(actualStatus);
-            }
-
-            return matchSearch && matchStatus;
+        const labels = list.map((p) => {
+            const name = String(p.name || 'Produk');
+            return name.length > 22 ? name.slice(0, 20) + '…' : name;
         });
 
-        renderTable();
-    }
+        const values = list.map((p) => isQtyMode ? Number(p.qty || 0) : Number(p.revenue || 0));
+        const barColors = isQtyMode
+            ? ['#059669', '#10B981', '#14B8A6', '#0D9488', '#34D399']
+            : ['#9368B7', '#A67EC9', '#B38CDA', '#7E54A3', '#C5A3E6'];
 
-    function renderTable() {
-        const tbody = document.getElementById('table-body');
-        const emptyState = document.getElementById('empty-state');
-        if (!tbody || !emptyState) return;
-
-        const totalItems = filteredTransactions.length;
-        const totalPages = Math.max(1, Math.ceil(totalItems / perPage));
-        if (currentPage > totalPages) currentPage = totalPages;
-
-        const slice = filteredTransactions.slice((currentPage - 1) * perPage, currentPage * perPage);
-
-        if (slice.length === 0) {
-            tbody.innerHTML = '';
-            emptyState.classList.remove('hidden');
-            emptyState.classList.add('flex');
-        } else {
-            emptyState.classList.remove('flex');
-            emptyState.classList.add('hidden');
-
-            tbody.innerHTML = slice.map((item) => {
-                let badge = '';
-                if (item.order_status === 'dibatalkan') {
-                    badge = '<span class="px-3 py-1 bg-slate-100 text-slate-600 border border-slate-200 rounded-lg text-[10px] font-black uppercase">Dibatalkan</span>';
-                } else if (item.payment_status === 'paid_full') {
-                    badge = '<span class="px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-lg text-[10px] font-black uppercase">Lunas 100%</span>';
-                } else if (item.payment_status === 'paid_dp') {
-                    badge = '<span class="px-3 py-1 bg-amber-50 text-amber-700 border border-amber-200 rounded-lg text-[10px] font-black uppercase">DP 30%</span>';
-                } else {
-                    badge = '<span class="px-3 py-1 bg-rose-50 text-rose-600 border border-rose-200 rounded-lg text-[10px] font-black uppercase">Unpaid</span>';
+        topProductsChartInstance = new Chart(canvas.getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels,
+                datasets: [{
+                    label: isQtyMode ? 'Jumlah Terjual' : 'Omzet Produk',
+                    data: values,
+                    backgroundColor: list.map((_, idx) => barColors[idx % barColors.length]),
+                    borderRadius: 10,
+                    borderSkipped: false,
+                    maxBarThickness: 56
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            title: function(items) {
+                                const idx = items[0]?.dataIndex ?? 0;
+                                return list[idx]?.name || '';
+                            },
+                            label: function(ctx) {
+                                const item = list[ctx.dataIndex] || {};
+                                if (isQtyMode) {
+                                    return [
+                                        `Terjual: ${Number(item.qty || 0)} pcs (${Number(item.qty_percentage || 0)}%)`,
+                                        `Omzet: ${formatRupiah(item.revenue)}`
+                                    ];
+                                }
+                                return [
+                                    `Omzet: ${formatRupiah(item.revenue)} (${Number(item.percentage || 0)}%)`,
+                                    `Terjual: ${Number(item.qty || 0)} pcs`
+                                ];
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { borderDash: [4, 4], color: '#EBE4F2' },
+                        ticks: {
+                            precision: isQtyMode ? 0 : undefined,
+                            font: { size: 10, weight: 'bold' },
+                            callback: function(val) {
+                                if (isQtyMode) return val + ' pcs';
+                                if (val >= 1000000) return 'Rp ' + (val / 1000000).toFixed(1) + ' Jt';
+                                if (val >= 1000) return 'Rp ' + (val / 1000).toFixed(0) + ' Rb';
+                                return 'Rp ' + val;
+                            }
+                        }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { font: { size: 11, weight: 'bold' } }
+                    }
                 }
-
-                const channelBadge = item.order_source === 'whatsapp'
-                    ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded text-[10px] font-black"><i class="ph ph-whatsapp-logo"></i> WA BOT</span>'
-                    : '<span class="inline-flex items-center gap-1 px-2 py-0.5 bg-purple-50 text-admin-sideBg border border-purple-200 rounded text-[10px] font-black"><i class="ph ph-globe"></i> WEB</span>';
-
-                const safeDateStr = (item.created_at || '').replace(' ', 'T');
-                const d = new Date(safeDateStr);
-                const dateFormatted = isNaN(d.getTime())
-                    ? escapeHtml(item.created_at)
-                    : d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-
-                return `
-                    <tr class="hover:bg-admin-bg/50 transition-colors">
-                        <td class="px-6 py-4 font-black text-admin-sideBg whitespace-nowrap num-tabular">#${escapeHtml(item.order_number)}</td>
-                        <td class="px-6 py-4 font-bold text-admin-textMuted whitespace-nowrap text-xs num-tabular">${dateFormatted} WIB</td>
-                        <td class="px-6 py-4">
-                            <p class="font-black text-admin-textMain text-xs">${escapeHtml(item.recipient_name)}</p>
-                            <p class="text-[11px] font-semibold text-admin-textMuted num-tabular">${escapeHtml(item.recipient_whatsapp || '-')}</p>
-                        </td>
-                        <td class="px-6 py-4 text-center whitespace-nowrap">
-                            ${channelBadge}
-                            <span class="ml-1 text-[10px] font-black text-admin-textMuted bg-gray-100 px-2 py-0.5 rounded uppercase">${escapeHtml(item.payment_method)}</span>
-                        </td>
-                        <td class="px-6 py-4 font-black text-emerald-600 text-right whitespace-nowrap num-tabular">${formatRupiah(item.paid_amount)}</td>
-                        <td class="px-6 py-4 font-black ${item.remaining_amount > 0 ? 'text-amber-600' : 'text-gray-400'} text-right whitespace-nowrap num-tabular">${formatRupiah(item.remaining_amount)}</td>
-                        <td class="px-6 py-4 font-black text-admin-textMain text-right whitespace-nowrap num-tabular">${formatRupiah(item.total_amount)}</td>
-                        <td class="px-6 py-4 text-center whitespace-nowrap">${badge}</td>
-                        <td class="px-6 py-4 text-center whitespace-nowrap no-print">
-                            <a href="/nota?order_number=${encodeURIComponent(item.order_number)}" target="_blank" class="ux-interactive inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-admin-bg hover:bg-admin-sideBg hover:text-white text-admin-sideBg font-black text-xs">
-                                <i class="ph ph-receipt text-sm"></i>
-                                <span>Nota</span>
-                            </a>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        document.getElementById('pagination-info').textContent = `Menampilkan ${slice.length} dari ${totalItems} transaksi`;
-        document.getElementById('page-indicator').textContent  = `Hal ${currentPage} / ${totalPages}`;
-        document.getElementById('btn-prev-page').disabled      = currentPage <= 1;
-        document.getElementById('btn-next-page').disabled      = currentPage >= totalPages;
+            }
+        });
     }
 
     function setGranularityUI(gran) {
@@ -1294,13 +1127,7 @@
         });
     }
 
-    // --- NAMED EVENT HANDLERS FOR ZERO MEMORY LEAK ---
     function handleDocClick(e) {
-        if (!e.target.closest('#wrapper-status')) {
-            document.getElementById('menu-status')?.classList.add('hidden');
-            document.getElementById('btn-status')?.setAttribute('aria-expanded', 'false');
-        }
-
         const presetBtn = e.target.closest('.preset-date-btn');
         if (presetBtn) {
             document.querySelectorAll('.preset-date-btn').forEach((b) => {
@@ -1376,14 +1203,23 @@
             }
 
             fetchDashboardData();
-            return;
         }
-    }
 
-    function handleDocKeydown(e) {
-        if (e.key === 'Escape') {
-            document.getElementById('menu-status')?.classList.add('hidden');
-            document.getElementById('btn-status')?.setAttribute('aria-expanded', 'false');
+        const topModeBtn = e.target.closest('.top-prod-mode-btn');
+        if (topModeBtn) {
+            const mode = topModeBtn.dataset.topMode || 'revenue';
+            if (mode !== topProductsMode) {
+                topProductsMode = mode;
+                document.querySelectorAll('.top-prod-mode-btn').forEach((b) => {
+                    const active = b.dataset.topMode === topProductsMode;
+                    b.classList.toggle('bg-admin-sideBg', active);
+                    b.classList.toggle('text-white', active);
+                    b.classList.toggle('shadow-sm', active);
+                    b.classList.toggle('text-admin-textMuted', !active);
+                });
+                renderTopProductsBarChart();
+            }
+            return;
         }
     }
 
@@ -1391,104 +1227,9 @@
         window.print();
     }
 
-    function handleJumpPiutangClick() {
-        document.querySelectorAll('.cb-status').forEach((cb) => {
-            cb.checked = (cb.value === 'paid_dp' || cb.value === 'unpaid');
-        });
-        updateStatusLabel();
-        currentPage = 1;
-        applyTableFilters();
-        document.getElementById('section-tabel-riwayat')?.scrollIntoView({ behavior: 'smooth' });
-        showToast('Filter Piutang Aktif', 'Menampilkan pesanan yang belum lunas (DP 30% & Unpaid).');
-    }
-
-    function handleStatusBtnClick(e) {
-        e.stopPropagation();
-        const menu = document.getElementById('menu-status');
-        const btn  = document.getElementById('btn-status');
-        if (!menu || !btn) return;
-        const isHidden = menu.classList.contains('hidden');
-        menu.classList.toggle('hidden', !isHidden);
-        btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
-    }
-
-    function handleCloseStatusMenuClick() {
-        document.getElementById('menu-status')?.classList.add('hidden');
-        document.getElementById('btn-status')?.setAttribute('aria-expanded', 'false');
-    }
-
-    function handleStatusCheckboxChange(e) {
-        if (e.target.classList.contains('cb-status')) {
-            updateStatusLabel();
-            currentPage = 1;
-            applyTableFilters();
-        }
-    }
-
-    function handleResetTableFilterClick() {
-        const searchEl = document.getElementById('filter-search');
-        if (searchEl) searchEl.value = '';
-        document.querySelectorAll('.cb-status').forEach((cb) => { cb.checked = false; });
-        updateStatusLabel();
-        currentPage = 1;
-        applyTableFilters();
-        showToast('Filter Tabel Direset', 'Menampilkan seluruh transaksi pada periode aktif.');
-    }
-
-    function handleSearchInput() {
-        currentPage = 1;
-        applyTableFilters();
-    }
-
-    function handlePrevPageClick() {
-        if (currentPage > 1) {
-            currentPage--;
-            renderTable();
-        }
-    }
-
-    function handleNextPageClick() {
-        const totalPages = Math.ceil(filteredTransactions.length / perPage);
-        if (currentPage < totalPages) {
-            currentPage++;
-            renderTable();
-        }
-    }
-
-    function handleExportCsvClick() {
-        if (filteredTransactions.length === 0) {
-            showToast('Data Kosong', 'Tidak ada transaksi yang dapat diunduh.', false);
-            return;
-        }
-        let csv = 'No Pesanan,Waktu Checkout,Pelanggan,No WA,Channel,Metode,Kas Masuk,Sisa Tagihan,Total Order,Status Bayar\n';
-        filteredTransactions.forEach((r) => {
-            csv += `"${r.order_number}","${r.created_at}","${r.recipient_name}","${r.recipient_whatsapp}","${r.order_source}","${r.payment_method}",${r.paid_amount},${r.remaining_amount},${r.total_amount},"${r.payment_status}"\n`;
-        });
-        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = `Laporan_Finansial_RayaKitchen_${filterState.start_date}_${filterState.end_date}.csv`;
-        link.click();
-        URL.revokeObjectURL(url);
-        showToast('CSV Berhasil Diunduh', `${filteredTransactions.length} baris transaksi berhasil diekspor.`);
-    }
-
     function mount() {
         document.addEventListener('click', handleDocClick);
-        document.addEventListener('keydown', handleDocKeydown);
-        document.addEventListener('change', handleStatusCheckboxChange);
-
         document.getElementById('btn-print-report')?.addEventListener('click', handlePrintClick);
-        document.getElementById('btn-jump-piutang')?.addEventListener('click', handleJumpPiutangClick);
-        document.getElementById('btn-status')?.addEventListener('click', handleStatusBtnClick);
-        document.getElementById('btn-close-status-menu')?.addEventListener('click', handleCloseStatusMenuClick);
-        document.getElementById('btn-reset-table-filter')?.addEventListener('click', handleResetTableFilterClick);
-        document.getElementById('filter-search')?.addEventListener('input', handleSearchInput);
-        document.getElementById('btn-prev-page')?.addEventListener('click', handlePrevPageClick);
-        document.getElementById('btn-next-page')?.addEventListener('click', handleNextPageClick);
-        document.getElementById('btn-export-csv')?.addEventListener('click', handleExportCsvClick);
-
         window.addEventListener('beforeunload', teardown);
 
         fpUniversal = flatpickr("#universal-date-range", {
@@ -1523,25 +1264,14 @@
 
     function teardown() {
         document.removeEventListener('click', handleDocClick);
-        document.removeEventListener('keydown', handleDocKeydown);
-        document.removeEventListener('change', handleStatusCheckboxChange);
-
         document.getElementById('btn-print-report')?.removeEventListener('click', handlePrintClick);
-        document.getElementById('btn-jump-piutang')?.removeEventListener('click', handleJumpPiutangClick);
-        document.getElementById('btn-status')?.removeEventListener('click', handleStatusBtnClick);
-        document.getElementById('btn-close-status-menu')?.removeEventListener('click', handleCloseStatusMenuClick);
-        document.getElementById('btn-reset-table-filter')?.removeEventListener('click', handleResetTableFilterClick);
-        document.getElementById('filter-search')?.removeEventListener('input', handleSearchInput);
-        document.getElementById('btn-prev-page')?.removeEventListener('click', handlePrevPageClick);
-        document.getElementById('btn-next-page')?.removeEventListener('click', handleNextPageClick);
-        document.getElementById('btn-export-csv')?.removeEventListener('click', handleExportCsvClick);
-
         window.removeEventListener('beforeunload', teardown);
 
         if (activeAbortController) activeAbortController.abort();
         clearAllTimers();
         if (revChartInstance) revChartInstance.destroy();
         if (unpaidChartInstance) unpaidChartInstance.destroy();
+        if (topProductsChartInstance) topProductsChartInstance.destroy();
         if (fpUniversal) fpUniversal.destroy();
     }
 

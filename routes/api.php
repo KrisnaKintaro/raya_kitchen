@@ -5,6 +5,10 @@ use App\Http\Controllers\Api\Admin\DaftarTransaksiController;
 use App\Http\Controllers\Api\Admin\DashboardFinansialController;
 use App\Http\Controllers\Api\Admin\KelolaAkunController;
 use App\Http\Controllers\Api\Admin\KelolaPengirimanController;
+use App\Http\Controllers\Api\Admin\Laporan\PembatalanRefundController;
+use App\Http\Controllers\Api\Admin\Laporan\PendapatanController;
+use App\Http\Controllers\Api\Admin\Laporan\PenjualanController;
+use App\Http\Controllers\Api\Admin\Laporan\PiutangController;
 use App\Http\Controllers\Api\Admin\OperasionalLiburController;
 use App\Http\Controllers\Api\Admin\PantauanDapurController;
 use App\Http\Controllers\Api\Admin\ProdukResepController;
@@ -178,6 +182,14 @@ Route::prefix('admin')->middleware(['web', 'auth:sanctum', 'role:admin'])->group
     Route::post('/resep', [ProdukResepController::class, 'storeResep']);
     Route::post('/resep/{id}', [ProdukResepController::class, 'updateResep']);
     Route::delete('/resep/{id}', [ProdukResepController::class, 'destroyResep']);
+
+    // Laporan
+    Route::prefix('laporan')->group(function () {
+        Route::get('/penjualan', [PenjualanController::class, 'index']);
+        Route::get('/pendapatan', [PendapatanController::class, 'index']);
+        Route::get('/piutang', [PiutangController::class, 'index']);
+        Route::get('/pembatalan-refund', [PembatalanRefundController::class, 'index']);
+    });
 });
 
 // |--------------------------------------------------------------------------

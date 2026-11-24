@@ -14,7 +14,6 @@
 
     <!-- Phosphor Icons (Vektor Profesional) -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    @yield('css')
 
     <style>
         .hide-scrollbar {
@@ -23,14 +22,6 @@
         }
         .hide-scrollbar::-webkit-scrollbar {
             display: none;
-        }
-
-        /* Interaksi Dasar */
-        .interactive-element {
-            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease, box-shadow 0.2s ease;
-        }
-        .interactive-element:active {
-            transform: scale(0.96) translateY(2px);
         }
     </style>
 
@@ -68,25 +59,25 @@
 
     <div class="flex h-screen overflow-hidden">
 
-        <!-- Escape Hatch: Mobile Backdrop -->
-        <div id="sidebar-backdrop" class="fixed inset-0 bg-admin-sideBg/50 backdrop-blur-sm z-40 lg:hidden opacity-0 pointer-events-none transition-opacity duration-300 ease-in-out"></div>
+        <!-- Mobile Backdrop -->
+        <div id="sidebar-backdrop" class="fixed inset-0 bg-admin-sideBg/45 z-40 lg:hidden hidden"></div>
 
         <!-- Sidebar Component -->
         @include('admin.layout.sidebar')
 
-        <!-- Main Workspace (Scrollable Area) -->
-        <div class="relative flex flex-col flex-1 overflow-y-auto overflow-x-hidden hide-scrollbar" id="main-content">
+        <!-- Main Workspace -->
+        <div class="relative flex flex-col flex-1 min-w-0 overflow-y-auto overflow-x-hidden hide-scrollbar" id="main-content">
 
             <!-- Navbar Component -->
             @include('admin.layout.navbar')
 
             <!-- Global AJAX Loader -->
-            <div id="global-loader" class="absolute top-0 left-0 w-full h-1.5 z-50 opacity-0 pointer-events-none transition-opacity duration-200">
-                <div class="h-full bg-admin-sideActive w-full origin-left scale-x-0 transition-transform duration-500 ease-out shadow-[0_0_12px_#B38CDA]" id="loader-bar"></div>
+            <div id="global-loader" class="sticky top-[96px] lg:top-[104px] left-0 w-full h-1 z-40 hidden">
+                <div class="h-full bg-admin-sideActive w-full origin-left scale-x-0" id="loader-bar"></div>
             </div>
 
             <!-- Injected Content -->
-            <main class="w-full px-4 lg:px-6 py-6 lg:py-8 max-w-[1440px] mx-auto opacity-0 translate-y-4 animate-[fadeInUp_0.4s_ease-out_forwards]">
+            <main class="w-full px-4 sm:px-6 lg:px-8 py-6 lg:py-8 max-w-[1440px] mx-auto">
                 @yield('content')
             </main>
         </div>
@@ -96,30 +87,49 @@
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
     <script>
-        $(document).ready(function() {
+        $(function() {
             $('main [id*="modal"], main .fixed.inset-0').appendTo('body').css('z-index', '9999');
 
-            const sidebar = $('#sidebar');
-            const backdrop = $('#sidebar-backdrop');
-            let isSidebarOpen = false;
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            const STORAGE_KEY = 'rk_admin_sidebar_hidden';
 
-            function toggleSidebar(forceState = null) {
-                isSidebarOpen = forceState !== null ? forceState : !isSidebarOpen;
-                if (isSidebarOpen) {
-                    sidebar.removeClass('-translate-x-full');
-                    backdrop.removeClass('opacity-0 pointer-events-none');
-                } else {
-                    sidebar.addClass('-translate-x-full');
-                    backdrop.addClass('opacity-0 pointer-events-none');
-                }
+            let isMobileOpen = false;
+            let isDesktopHidden = localStorage.getItem(STORAGE_KEY) === '1';
+
+            function applyDesktopSidebar() {
+                if (!sidebar) return;
+                sidebar.classList.toggle('is-hidden-desktop', isDesktopHidden);
             }
 
-            $(document).on('click', '#btn-hamburger', () => toggleSidebar(true));
-            $(document).on('click', '#btn-close-sidebar, #sidebar-backdrop', () => toggleSidebar(false));
+            function setMobileSidebar(open) {
+                isMobileOpen = Boolean(open);
+                if (!sidebar || !backdrop) return;
+                sidebar.classList.toggle('-translate-x-full', !isMobileOpen);
+                backdrop.classList.toggle('hidden', !isMobileOpen);
+            }
+
+            if (window.innerWidth >= 1024 && isDesktopHidden) {
+                applyDesktopSidebar();
+            }
+
+            $(document).on('click', '#btn-toggle-sidebar-desktop', function() {
+                isDesktopHidden = !isDesktopHidden;
+                localStorage.setItem(STORAGE_KEY, isDesktopHidden ? '1' : '0');
+                applyDesktopSidebar();
+            });
+
+            $(document).on('click', '#btn-hamburger', function() {
+                setMobileSidebar(true);
+            });
+
+            $(document).on('click', '#btn-close-sidebar, #sidebar-backdrop', function() {
+                setMobileSidebar(false);
+            });
 
             $(document).on('keydown', function(e) {
-                if (e.key === 'Escape') {
-                    if (isSidebarOpen) toggleSidebar(false);
+                if (e.key === 'Escape' && isMobileOpen) {
+                    setMobileSidebar(false);
                 }
             });
 
@@ -128,23 +138,17 @@
             });
 
             $(document).ajaxStart(function() {
-                $('#global-loader').removeClass('opacity-0 pointer-events-none');
+                $('#global-loader').removeClass('hidden');
                 $('#loader-bar').css('transform', 'scaleX(0.7)');
             }).ajaxStop(function() {
                 $('#loader-bar').css('transform', 'scaleX(1)');
                 setTimeout(() => {
-                    $('#global-loader').addClass('opacity-0 pointer-events-none');
-                    setTimeout(() => $('#loader-bar').css('transform', 'scaleX(0)'), 200);
-                }, 300);
+                    $('#global-loader').addClass('hidden');
+                    $('#loader-bar').css('transform', 'scaleX(0)');
+                }, 200);
             });
         });
     </script>
-
-    <style>
-        @keyframes fadeInUp {
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
 
     @stack('script')
 </body>

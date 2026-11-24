@@ -90,7 +90,9 @@ class DashboardFinansialController extends Controller
         // =========================================================================
         // 4. TOP 5 VARIAN PRODUK & DISTRIBUSI CHANNEL (MENGIKUTI FILTER UNIVERSAL)
         // =========================================================================
-        $topProducts = $this->calculateTopProducts($filteredOrders);
+        $topProductStats = $this->calculateTopProducts($filteredOrders);
+        $topProducts     = $topProductStats['by_revenue'];
+        $topProductsQty  = $topProductStats['by_qty'];
 
         $activeFilteredOrders = $filteredOrders->where('status', '!=', 'dibatalkan');
         $channelBreakdown = [
@@ -141,12 +143,13 @@ class DashboardFinansialController extends Controller
         return response()->json([
             'status' => 'success',
             'data'   => [
-                'all_time_stats'    => $allTimeSummary,
-                'filtered_stats'    => $filteredSummary,
-                'charts'            => $charts,
-                'top_products'      => $topProducts,
-                'channel_breakdown' => $channelBreakdown,
-                'transactions'      => $transactionsList,
+                'all_time_stats'      => $allTimeSummary,
+                'filtered_stats'      => $filteredSummary,
+                'charts'              => $charts,
+                'top_products'        => $topProducts,
+                'top_products_by_qty' => $topProductsQty,
+                'channel_breakdown'   => $channelBreakdown,
+                'transactions'        => $transactionsList,
             ]
         ]);
     }
@@ -330,12 +333,13 @@ class DashboardFinansialController extends Controller
 
         $map = [];
         $grandOmzetProduk = 0;
+        $grandQtyProduk   = 0;
 
         foreach ($validOrders as $order) {
             foreach ($order->items as $item) {
-                $vid = $item->product_variant_id;
-                $kategori = $item->productVariant?->product?->name ?? 'Roti';
-                $varian   = $item->productVariant?->variant_name ?? 'Varian';
+                $vid        = $item->product_variant_id;
+                $kategori   = $item->productVariant?->product?->name ?? 'Roti';
+                $varian     = $item->productVariant?->variant_name ?? 'Varian';
                 $namaProduk = "{$kategori} - {$varian}";
 
                 if (!isset($map[$vid])) {
@@ -348,17 +352,36 @@ class DashboardFinansialController extends Controller
                 $map[$vid]['qty']     += (int) $item->quantity;
                 $map[$vid]['revenue'] += (int) $item->subtotal;
                 $grandOmzetProduk     += (int) $item->subtotal;
+                $grandQtyProduk       += (int) $item->quantity;
             }
         }
 
-        usort($map, fn($a, $b) => $b['revenue'] <=> $a['revenue']);
-        $top5 = array_slice($map, 0, 5);
+        $items = array_values($map);
 
-        foreach ($top5 as &$prod) {
-            $prod['percentage'] = $grandOmzetProduk > 0 ? round(($prod['revenue'] / $grandOmzetProduk) * 100, 1) : 0;
+        // Top 5 berdasarkan Omzet
+        $byRevenue = $items;
+        usort($byRevenue, fn($a, $b) => ($b['revenue'] <=> $a['revenue']) ?: ($b['qty'] <=> $a['qty']));
+        $top5Revenue = array_slice($byRevenue, 0, 5);
+        foreach ($top5Revenue as &$prod) {
+            $prod['percentage']     = $grandOmzetProduk > 0 ? round(($prod['revenue'] / $grandOmzetProduk) * 100, 1) : 0;
+            $prod['qty_percentage'] = $grandQtyProduk > 0 ? round(($prod['qty'] / $grandQtyProduk) * 100, 1) : 0;
         }
+        unset($prod);
 
-        return $top5;
+        // Top 5 berdasarkan Jumlah Terjual (Qty)
+        $byQty = $items;
+        usort($byQty, fn($a, $b) => ($b['qty'] <=> $a['qty']) ?: ($b['revenue'] <=> $a['revenue']));
+        $top5Qty = array_slice($byQty, 0, 5);
+        foreach ($top5Qty as &$prod) {
+            $prod['percentage']     = $grandOmzetProduk > 0 ? round(($prod['revenue'] / $grandOmzetProduk) * 100, 1) : 0;
+            $prod['qty_percentage'] = $grandQtyProduk > 0 ? round(($prod['qty'] / $grandQtyProduk) * 100, 1) : 0;
+        }
+        unset($prod);
+
+        return [
+            'by_revenue' => $top5Revenue,
+            'by_qty'     => $top5Qty,
+        ];
     }
 }
 

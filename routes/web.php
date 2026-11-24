@@ -161,5 +161,24 @@ Route::prefix('admin')->group(function () {
         Route::get('/kelola_pengiriman', function () {
             return view('admin.pages.operasional.kelola_pengiriman');
         })->name('admin.kelola_pengiriman');
+
+        // Laporan
+        Route::prefix('laporan')->name('admin.laporan.')->group(function () {
+            Route::get('/penjualan', function () {
+                return view('admin.pages.laporan.penjualan');
+            })->name('penjualan');
+
+            Route::get('/pendapatan', function () {
+                return view('admin.pages.laporan.pendapatan');
+            })->name('pendapatan');
+
+            Route::get('/piutang', function () {
+                return view('admin.pages.laporan.piutang');
+            })->name('piutang');
+
+            Route::get('/pembatalan-refund', function () {
+                return view('admin.pages.laporan.pembatalan_refund');
+            })->name('pembatalan-refund');
+        });
     });
 });
